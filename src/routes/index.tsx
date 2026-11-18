@@ -21,9 +21,9 @@ export const Route = createFileRoute("/")({
 
 type Ficha = {
   titulo: string;
-  nivel?: string;
+  nivel?: string | undefined;
   descripcion: string;
-  enlaces: { etiqueta: string; url: string; ver?: string }[];
+  enlaces: { etiqueta: string; url: string; ver?: string | undefined }[];
 };
 
 const preview = (id: string) => `https://id-preview--${id}.lovable.app`;
