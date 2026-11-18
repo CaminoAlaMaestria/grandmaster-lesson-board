@@ -32,6 +32,8 @@ function FichaPage() {
   const [i, setI] = useState(0);
   const [editando, setEditando] = useState(false);
   const [puntos, setPuntos] = useState(0);
+  const [pausa, setPausa] = useState(false);
+  const avanzar = () => { const n = i + 1; setI(n); if (!editando && n % 4 === 0 && n < ficha.pasos.length) setPausa(true); };
 
   useEffect(() => {
     const g = localStorage.getItem(clave);
@@ -67,12 +69,24 @@ function FichaPage() {
           <div className="h-2 overflow-hidden rounded-full bg-muted">
             <div className="h-full bg-primary transition-all" style={{ width: `${((Math.min(i, total - 1) + 1) / total) * 100}%` }} />
           </div>
-          <p className="mt-1 text-xs text-muted-foreground">Paso {Math.min(i + 1, total)} de {total} · ⭐ {puntos} aciertos</p>
+          <div className="mt-2 flex flex-wrap items-center gap-1">
+            {ficha.pasos.map((_, k) => (
+              <span key={k} className={`h-3 w-3 rounded-full ${k < i ? "bg-success" : k === i ? "bg-primary ring-2 ring-primary/40" : "bg-muted"}`} />
+            ))}
+            <span className="ml-3 text-base font-semibold">⭐ {puntos}</span>
+          </div>
         </div>
       </header>
 
       <main className="mx-auto max-w-5xl px-6 py-8">
-        {!paso ? (
+        {pausa ? (
+          <div className="rounded-lg border border-border bg-card p-10 text-center">
+            <div className="text-6xl">🧘</div>
+            <h2 className="font-display mt-3 text-3xl">¡Mini pausa!</h2>
+            <p className="mt-3 text-xl">Levántate, estira los brazos y respira 3 veces. ¡Llevas ⭐ {puntos}!</p>
+            <button onClick={() => setPausa(false)} className="mt-6 rounded-md bg-primary px-6 py-3 text-lg font-semibold text-primary-foreground">¡Listo, sigo! ➜</button>
+          </div>
+        ) : !paso ? (
           <div className="rounded-lg border border-border bg-card p-10 text-center">
             <div className="text-6xl">🏆</div>
             <h2 className="font-display mt-3 text-3xl">¡Ficha completada!</h2>
@@ -83,9 +97,9 @@ function FichaPage() {
           <PasoVista key={i + (editando ? "e" : "")} paso={paso} editando={editando} editar={editarPaso}
             acierto={() => setPuntos((p) => p + 1)} />
         )}
-        {paso && (
+        {paso && !pausa && (
           <div className="mt-6 flex justify-between">
-            <button disabled={i === 0} onClick={() => setI(i - 1)} className="rounded-md bg-secondary px-4 py-2 disabled:opacity-40">← Anterior</button>
+            <button disabled={i === 0} onClick={() => setI(i - 1)} className="rounded-md bg-secondary px-6 py-3 text-lg disabled:opacity-40">← Anterior</button>
             {editando && (
               <div className="flex gap-2 text-sm">
                 <button className="rounded bg-secondary px-3 py-2" onClick={() => {
@@ -96,7 +110,7 @@ function FichaPage() {
                 }}>Borrar paso</button>
               </div>
             )}
-            <button onClick={() => setI(i + 1)} className="rounded-md bg-primary px-4 py-2 text-primary-foreground">{i === total - 1 ? "Terminar" : "Siguiente →"}</button>
+            <button onClick={avanzar} className="rounded-md bg-primary px-6 py-3 text-lg font-semibold text-primary-foreground">{i === total - 1 ? "Terminar" : "Siguiente →"}</button>
           </div>
         )}
       </main>
@@ -111,6 +125,15 @@ function PasoVista({ paso, editando, editar, acierto }: { paso: Paso; editando: 
   const [res, setRes] = useState<null | { ok: boolean; sq: string }>(null);
   const [intentos, setIntentos] = useState(0);
   const [pieza, setPieza] = useState<string>("borrar");
+  const trozos = trocear(paso.texto);
+  const [visibles, setVisibles] = useState(1);
+  const [fallos, setFallos] = useState<number[]>([]);
+  const leer = () => {
+    if (typeof window === "undefined" || !window.speechSynthesis) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(`${paso.titulo}. ${trozos.slice(0, visibles).join(" ")}`);
+    u.lang = "es-ES"; u.rate = 0.9; window.speechSynthesis.speak(u);
+  };
 
   const clicJugada = (sq: string) => {
     if (!paso.fen || res?.ok) return;
@@ -165,7 +188,7 @@ function PasoVista({ paso, editando, editar, acierto }: { paso: Paso; editando: 
             <input className={input} value={(paso.flechas ?? []).join(", ")} onChange={(e) => editar({ flechas: e.target.value.split(/[\s,]+/).filter(Boolean) })} />
             <label className="text-xs text-muted-foreground">Casillas marcadas (ej. e4, d5)</label>
             <input className={input} value={(paso.marcas ?? []).join(", ")} onChange={(e) => editar({ marcas: e.target.value.split(/[\s,]+/).filter(Boolean) })} />
-            {paso.tipo === "quiz" && (<>
+            {paso.tipo === "quiz" && visibles >= trozos.length && (<>
               <label className="text-xs text-muted-foreground">Respuestas (una por línea)</label>
               <textarea className={input} rows={4} value={(paso.opciones ?? []).join("\n")} onChange={(e) => editar({ opciones: e.target.value.split("\n") })} />
               <label className="text-xs text-muted-foreground">Número de la respuesta correcta</label>
@@ -183,27 +206,38 @@ function PasoVista({ paso, editando, editar, acierto }: { paso: Paso; editando: 
             <span className="text-xs uppercase tracking-widest text-primary">
               {paso.tipo === "texto" ? "📖 Explicación" : paso.tipo === "quiz" ? "❓ Pregunta" : "♟ Ejercicio"}
             </span>
-            <h2 className="font-display mt-1 text-2xl">{paso.titulo}</h2>
-            <p className="mt-3 whitespace-pre-line leading-relaxed">{paso.texto}</p>
-            {paso.tipo === "quiz" && (
+            <div className="mt-1 flex items-start justify-between gap-2">
+              <h2 className="font-display text-3xl">{paso.titulo}</h2>
+              <button onClick={leer} aria-label="Leer en voz alta" className="shrink-0 rounded-full bg-secondary px-3 py-2 text-xl">🔊</button>
+            </div>
+            <div className="mt-4 flex flex-col gap-3 text-xl leading-relaxed">
+              {trozos.slice(0, visibles).map((t, k) => (
+                <p key={k} className={k === visibles - 1 ? "rounded-md bg-accent/40 p-2" : "opacity-70"}>{t}</p>
+              ))}
+            </div>
+            {visibles < trozos.length && (
+              <button onClick={() => setVisibles(visibles + 1)} className="mt-4 rounded-md bg-primary px-5 py-3 text-lg font-semibold text-primary-foreground">Sigue leyendo ➜ ({visibles}/{trozos.length})</button>
+            )}
+            {paso.tipo === "quiz" && visibles >= trozos.length && (
               <div className="mt-5 flex flex-col gap-2">
                 {(paso.opciones ?? []).map((o, k) => {
                   const ok = k === paso.correcta;
-                  const estilo = elegida === null ? "bg-secondary hover:bg-accent" : ok ? "bg-success text-success-foreground" : k === elegida ? "bg-destructive text-destructive-foreground" : "bg-secondary opacity-60";
+                  const resuelto = elegida === paso.correcta;
+                  const estilo = resuelto && ok ? "bg-success text-success-foreground" : fallos.includes(k) ? "bg-muted opacity-50 line-through" : "bg-secondary hover:bg-accent";
                   return (
-                    <button key={k} disabled={elegida !== null} onClick={() => { setElegida(k); if (ok) acierto(); }}
-                      className={`rounded-md px-4 py-3 text-left text-sm ${estilo}`}>{o}</button>
+                    <button key={k} disabled={resuelto || fallos.includes(k)} onClick={() => { setElegida(k); if (ok) { if (fallos.length === 0) acierto(); } else setFallos([...fallos, k]); }}
+                      className={`rounded-md px-5 py-4 text-left text-lg ${estilo}`}>{o}</button>
                   );
                 })}
-                {elegida !== null && <p className="font-medium">{elegida === paso.correcta ? "✅ ¡Correcto!" : "❌ Casi. La respuesta buena está en verde."}</p>}
+                {elegida !== null && <p className="text-xl font-semibold">{elegida === paso.correcta ? "🎉 ¡Genial, lo has conseguido!" : "💪 ¡Casi! Prueba otra opción."}</p>}
               </div>
             )}
-            {paso.tipo === "jugada" && (
-              <div className="mt-5">
+            {paso.tipo === "jugada" && visibles >= trozos.length && (
+              <div className="mt-5 text-lg">
                 {!res && <p className="text-sm text-muted-foreground">Toca la pieza y luego la casilla de destino.</p>}
-                {res?.ok && <p className="font-medium">✅ ¡Muy bien! {paso.pista}</p>}
-                {res && !res.ok && <p className="font-medium">❌ No es esa. Inténtalo otra vez.</p>}
-                {res && !res.ok && intentos >= 2 && <p className="mt-2 text-sm text-muted-foreground">💡 Pista: {paso.pista}</p>}
+                {res?.ok && <p className="text-xl font-semibold">🎉 ¡Muy bien! {paso.pista}</p>}
+                {res && !res.ok && <p className="font-semibold">💪 ¡Casi! Inténtalo otra vez.</p>}
+                {res && !res.ok && intentos >= 1 && <p className="mt-2 text-sm text-muted-foreground">💡 Pista: {paso.pista}</p>}
               </div>
             )}
           </>
@@ -211,4 +245,11 @@ function PasoVista({ paso, editando, editar, acierto }: { paso: Paso; editando: 
       </div>
     </div>
   );
+}
+
+function trocear(texto: string): string[] {
+  const frases = texto.split(/\n+/).flatMap((p) => p.match(/[^.!?]+[.!?]*/g) ?? []).map((f) => f.trim()).filter(Boolean);
+  const out: string[] = [];
+  for (let k = 0; k < frases.length; k += 2) out.push(frases.slice(k, k + 2).join(" "));
+  return out.length ? out : [texto];
 }
