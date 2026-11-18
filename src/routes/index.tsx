@@ -102,7 +102,16 @@ function Index() {
         <div className="mx-auto max-w-6xl px-6 py-8">
           <p className="text-sm uppercase tracking-[0.3em] text-primary">Aula de ajedrez</p>
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h1 className="font-display text-4xl md:text-5xl">Panel de clases</h1>
+            <div className="flex items-center gap-3">
+              <img
+                src="/favicon.png"
+                alt=""
+                width={56}
+                height={56}
+                className="h-12 w-12 rounded-xl border border-border shadow-sm"
+              />
+              <h1 className="font-display text-4xl md:text-5xl">Panel de clases</h1>
+            </div>
             <div className="flex gap-2">
               {editando && (
                 <button onClick={() => { if (confirm("¿Volver al contenido original?")) { localStorage.removeItem("aula-secciones-v3"); setSecciones(SECCIONES); } }}

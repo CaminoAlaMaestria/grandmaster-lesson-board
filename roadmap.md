@@ -3,4 +3,10 @@
 - [x] Modo edición con contraseña 2222 (textos y fichas)
 - [x] Ficha interactiva Clases básicas: consejos Rey Enigma (estudio OhcHLjxl) con ejercicios
 - [x] Ficha interactiva Finales: regla del cuadrado y Rey+peón contra Rey (PDF Finales básicos)
+- [x] Fichas de Ruy López y apertura italiana dentro del panel (rutas propias, sin enlaces externos)
+- [x] Adaptación para déficit de atención: texto a trozos, lectura en voz alta, pausas, refuerzo positivo
+- [x] Icono de la app (caballero azul) en la pestaña, el panel y para instalarla
+- [x] Panel usable sin internet: fuentes locales, caché de páginas y archivos, manifiesto instalable
 - [ ] Reservado para fichas futuras: estudios KgyDnUgh e iGRsjN6V (privados), Curso alumnos, Curso profesores, Ejercicios colegios, resto de Finales
+- [ ] Comprobar el panel sin internet en la app publicada (aquí el servidor de prueba de la copia compilada falla)
+- [ ] Podcast de Ruy López: el audio está en iVoox, necesita internet; buscar una copia local si se quiere sin conexión

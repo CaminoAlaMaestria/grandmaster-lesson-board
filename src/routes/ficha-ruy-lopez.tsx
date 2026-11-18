@@ -8,6 +8,11 @@ import { PuzzleTimeline } from "@/components/ruy/PuzzleTimeline";
 import { Legacy } from "@/components/ruy/Legacy";
 import { FACTS, MOVES, boardAt } from "@/lib/ruy-data";
 
+// Fuente local: sin internet se ve igual.
+import "@fontsource/fredoka/400.css";
+import "@fontsource/fredoka/600.css";
+import "@fontsource/fredoka/700.css";
+
 export const Route = createFileRoute("/ficha-ruy-lopez")({
   head: () => ({
     meta: [
@@ -18,7 +23,7 @@ export const Route = createFileRoute("/ficha-ruy-lopez")({
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
-    links: [{ rel: "icon", type: "image/png", href: portrait }],
+    links: [{ rel: "icon", type: "image/png", href: "/favicon.png" }],
   }),
   component: Pagina,
 });
@@ -36,7 +41,6 @@ function Index() {
   const [tab, setTab] = useState<(typeof TABS)[number]["id"]>("bio");
   return (
     <div className="min-h-screen bg-background pb-16 font-[Fredoka] text-foreground">
-      <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" />
       <header className="bg-primary px-4 py-8 text-center text-primary-foreground">
         <img
           src={portrait}
