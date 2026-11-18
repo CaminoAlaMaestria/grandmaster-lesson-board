@@ -1,23 +1,224 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
+import cursoAlumnos from "@/assets/Curso_alumnos.pdf.asset.json";
+import cursoProfes from "@/assets/Curso_Basico_desarrollado_para_colegios.pdf.asset.json";
+import ejercicios from "@/assets/Ejercicios_colegios.pdf.asset.json";
+import finales from "@/assets/Finales_basicos.pdf.asset.json";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title: "Aula de Ajedrez — Panel de clases" },
+      { name: "description", content: "Panel para dar clases de ajedrez: campeones, apertura italiana, clases básicas, aperturas, medio juego y finales." },
+      { property: "og:title", content: "Aula de Ajedrez — Panel de clases" },
+      { property: "og:description", content: "Fichas de campeones, aperturas, clases básicas y finales para clases de ajedrez." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
+type Ficha = {
+  titulo: string;
+  nivel?: string;
+  descripcion: string;
+  enlaces: { etiqueta: string; url: string; ver?: string }[];
+};
+
+const preview = (id: string) => `https://id-preview--${id}.lovable.app`;
+const lichess = (id: string) => ({
+  etiqueta: `Estudio Lichess ${id}`,
+  url: `https://lichess.org/study/${id}`,
+  ver: `https://lichess.org/study/embed/${id}`,
+});
+
+const SECCIONES: { id: string; icono: string; nombre: string; fichas: Ficha[] }[] = [
+  {
+    id: "campeones",
+    icono: "♔",
+    nombre: "Campeones mundiales",
+    fichas: [
+      {
+        titulo: "Ruy López — ajedrez y vida",
+        descripcion: "Primer campeón del mundo no oficial (1560, España): biografía, línea de tiempo y partidas.",
+        enlaces: [{ etiqueta: "Abrir ficha", url: preview("c741c007-2b97-45d8-8cff-f7f2f32ac15f") }],
+      },
+    ],
+  },
+  {
+    id: "italiana",
+    icono: "♗",
+    nombre: "Apertura italiana",
+    fichas: [
+      {
+        titulo: "Italian Opening Comic Quest",
+        nivel: "8–10 años",
+        descripcion: "Cómic interactivo para aprender la apertura italiana, con ejercicios al final.",
+        enlaces: [{ etiqueta: "Abrir ficha", url: preview("df5f3419-fe90-4676-a435-e2cc9d2be2ff") }],
+      },
+    ],
+  },
+  {
+    id: "basicas",
+    icono: "♙",
+    nombre: "Clases básicas",
+    fichas: [
+      {
+        titulo: "Nivel 1 — Primeros pasos",
+        nivel: "Nivel 1",
+        descripcion: "Tres estudios de Lichess para las primeras clases.",
+        enlaces: [lichess("KgyDnUgh"), lichess("iGRsjN6V"), lichess("OhcHLjxl")],
+      },
+    ],
+  },
+  {
+    id: "teoria",
+    icono: "♞",
+    nombre: "Aperturas, medio juego y finales",
+    fichas: [
+      {
+        titulo: "Nivel 1 — Material del curso",
+        nivel: "Nivel 1",
+        descripcion: "Curso básico para alumnos y profesores, ejercicios para colegios y finales básicos.",
+        enlaces: [
+          { etiqueta: "Curso para alumnos", url: cursoAlumnos.url, ver: cursoAlumnos.url },
+          { etiqueta: "Curso para profesores", url: cursoProfes.url, ver: cursoProfes.url },
+          { etiqueta: "Ejercicios para colegios", url: ejercicios.url, ver: ejercicios.url },
+          { etiqueta: "Finales básicos", url: finales.url, ver: finales.url },
+        ],
+      },
+    ],
+  },
+];
+
 function Index() {
+  const [secciones, setSecciones] = useState(SECCIONES);
+  const [editando, setEditando] = useState(false);
+  useEffect(() => {
+    const g = localStorage.getItem("aula-secciones");
+    if (g) try { setSecciones(JSON.parse(g)); } catch {}
+  }, []);
+  const guardar = (n: typeof SECCIONES) => { setSecciones(n); localStorage.setItem("aula-secciones", JSON.stringify(n)); };
+  const editarFicha = (i: number, cambio: Partial<Ficha>) =>
+    guardar(secciones.map((s) => s.id !== activa ? s : { ...s, fichas: s.fichas.map((f, j) => (j === i ? { ...f, ...cambio } : f)) }));
+  const toggleEdicion = () => {
+    if (editando) return setEditando(false);
+    if (window.prompt("Contraseña de edición") === "2222") setEditando(true);
+    else window.alert("Contraseña incorrecta");
+  };
+  const [activa, setActiva] = useState(SECCIONES[0].id);
+  const [visor, setVisor] = useState<{ titulo: string; url: string; externo: string } | null>(null);
+  const seccion = secciones.find((s) => s.id === activa)!;
+
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
+    <div className="min-h-screen bg-background text-foreground">
+      <header className="border-b border-border bg-card">
+        <div className="mx-auto max-w-6xl px-6 py-8">
+          <p className="text-sm uppercase tracking-[0.3em] text-primary">Aula de ajedrez</p>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h1 className="font-display text-4xl md:text-5xl">Panel de clases</h1>
+            <div className="flex gap-2">
+              {editando && (
+                <button onClick={() => { if (confirm("¿Volver al contenido original?")) { localStorage.removeItem("aula-secciones"); setSecciones(SECCIONES); } }}
+                  className="rounded-md bg-secondary px-3 py-2 text-sm">Restaurar original</button>
+              )}
+              <button onClick={toggleEdicion} className="rounded-md border border-border px-3 py-2 text-sm">
+                {editando ? "✓ Terminar edición" : "🔒 Editar"}
+              </button>
+            </div>
+          </div>
+        </div>
+        <nav className="mx-auto flex max-w-6xl flex-wrap gap-2 px-6 pb-4">
+          {secciones.map((s) => (
+            <button
+              key={s.id}
+              onClick={() => setActiva(s.id)}
+              className={`rounded-md px-4 py-2 text-sm font-medium transition-colors ${
+                s.id === activa ? "bg-primary text-primary-foreground" : "bg-secondary text-secondary-foreground hover:bg-accent"
+              }`}
+            >
+              <span className="mr-2 text-lg">{s.icono}</span>
+              {s.nombre}
+            </button>
+          ))}
+        </nav>
+      </header>
+
+      <main className="mx-auto max-w-6xl px-6 py-10">
+        <h2 className="font-display mb-6 text-3xl">{seccion.nombre}</h2>
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {seccion.fichas.map((f, i) => (
+            <article key={i} className="flex flex-col rounded-lg border border-border bg-card p-6 shadow-sm">
+              <div className="mb-3 text-5xl text-primary">{seccion.icono}</div>
+              {editando ? (
+                <div className="flex flex-1 flex-col gap-2">
+                  <input className="rounded border border-input bg-background px-2 py-1 text-xs" placeholder="Nivel" value={f.nivel ?? ""} onChange={(e) => editarFicha(i, { nivel: e.target.value })} />
+                  <input className="font-display rounded border border-input bg-background px-2 py-1 text-xl" value={f.titulo} onChange={(e) => editarFicha(i, { titulo: e.target.value })} />
+                  <textarea className="flex-1 rounded border border-input bg-background px-2 py-1 text-sm" rows={3} value={f.descripcion} onChange={(e) => editarFicha(i, { descripcion: e.target.value })} />
+                  {f.enlaces.map((e, k) => (
+                    <div key={k} className="flex gap-1">
+                      <input className="w-1/2 rounded border border-input bg-background px-2 py-1 text-xs" value={e.etiqueta}
+                        onChange={(ev) => editarFicha(i, { enlaces: f.enlaces.map((x, m) => m === k ? { ...x, etiqueta: ev.target.value } : x) })} />
+                      <input className="w-1/2 rounded border border-input bg-background px-2 py-1 text-xs" value={e.url}
+                        onChange={(ev) => editarFicha(i, { enlaces: f.enlaces.map((x, m) => m === k ? { ...x, url: ev.target.value, ver: x.ver ? ev.target.value.replace("lichess.org/study/", "lichess.org/study/embed/") : undefined } : x) })} />
+                    </div>
+                  ))}
+                  <div className="flex gap-2 text-xs">
+                    <button className="rounded bg-secondary px-2 py-1" onClick={() => editarFicha(i, { enlaces: [...f.enlaces, { etiqueta: "Nuevo enlace", url: "https://", ver: undefined }] })}>+ Enlace</button>
+                    <button className="rounded bg-destructive px-2 py-1 text-destructive-foreground" onClick={() => confirm("¿Borrar ficha?") && guardar(secciones.map((s) => s.id !== activa ? s : { ...s, fichas: s.fichas.filter((_, j) => j !== i) }))}>Borrar ficha</button>
+                  </div>
+                </div>
+              ) : (
+                <>
+                  {f.nivel && <span className="mb-2 w-fit rounded bg-muted px-2 py-0.5 text-xs text-muted-foreground">{f.nivel}</span>}
+                  <h3 className="font-display text-2xl">{f.titulo}</h3>
+                  <p className="mt-2 flex-1 text-sm text-muted-foreground">{f.descripcion}</p>
+                </>
+              )}
+              <div className="mt-5 flex flex-col gap-2">
+                {f.enlaces.map((e) =>
+                  e.ver ? (
+                    <button
+                      key={e.url}
+                      onClick={() => setVisor({ titulo: e.etiqueta, url: e.ver!, externo: e.url })}
+                      className="rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground hover:opacity-90"
+                    >
+                      {e.etiqueta}
+                    </button>
+                  ) : (
+                    <a key={e.url} href={e.url} target="_blank" rel="noreferrer"
+                      className="rounded-md bg-primary px-4 py-2 text-center text-sm font-medium text-primary-foreground hover:opacity-90">
+                      {e.etiqueta} ↗
+                    </a>
+                  ),
+                )}
+              </div>
+            </article>
+          ))}
+          {editando ? (
+            <button onClick={() => guardar(secciones.map((s) => s.id !== activa ? s : { ...s, fichas: [...s.fichas, { titulo: "Nueva ficha", nivel: `Nivel ${s.fichas.length + 1}`, descripcion: "Descripción", enlaces: [] }] }))}
+              className="flex min-h-48 items-center justify-center rounded-lg border-2 border-dashed border-primary p-6 text-primary">+ Añadir ficha / nivel</button>
+          ) : (
+            <div className="flex min-h-48 items-center justify-center rounded-lg border-2 border-dashed border-border p-6 text-center text-sm text-muted-foreground">
+              Próximamente: nuevas fichas y niveles
+            </div>
+          )}
+        </div>
+      </main>
+
+      {visor && (
+        <div className="fixed inset-0 z-50 flex flex-col bg-background/95 p-4">
+          <div className="mb-3 flex items-center justify-between gap-2">
+            <h3 className="font-display text-xl">{visor.titulo}</h3>
+            <div className="flex gap-2">
+              <a href={visor.externo} target="_blank" rel="noreferrer" className="rounded-md bg-secondary px-3 py-2 text-sm">Abrir aparte ↗</a>
+              <button onClick={() => setVisor(null)} className="rounded-md bg-primary px-3 py-2 text-sm text-primary-foreground">Cerrar ✕</button>
+            </div>
+          </div>
+          <iframe src={visor.url} title={visor.titulo} className="w-full flex-1 rounded-lg border border-border bg-card" />
+        </div>
+      )}
     </div>
   );
 }
