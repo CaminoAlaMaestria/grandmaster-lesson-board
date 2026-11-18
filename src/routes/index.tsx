@@ -178,10 +178,10 @@ function Index() {
                       {e.etiqueta}
                     </Link>
                   ) : (
-                    <a key={e.url} href={e.url} target="_blank" rel="noreferrer"
+                    <button key={e.url} onClick={() => setVisor({ titulo: f.titulo, url: e.url, externo: e.url })}
                       className="rounded-md bg-primary px-4 py-2 text-center text-sm font-medium text-primary-foreground hover:opacity-90">
-                      {e.etiqueta} ↗
-                    </a>
+                      {e.etiqueta}
+                    </button>
                   ),
                 )}
               </div>
