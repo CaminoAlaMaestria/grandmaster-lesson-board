@@ -107,9 +107,9 @@ function Index() {
     if (window.prompt("Contraseña de edición") === "2222") setEditando(true);
     else window.alert("Contraseña incorrecta");
   };
-  const [activa, setActiva] = useState(SECCIONES[0].id);
+  const [activa, setActiva] = useState("campeones");
   const [visor, setVisor] = useState<{ titulo: string; url: string; externo: string } | null>(null);
-  const seccion = secciones.find((s) => s.id === activa)!;
+  const seccion = secciones.find((s) => s.id === activa) ?? secciones[0]!;
 
   return (
     <div className="min-h-screen bg-background text-foreground">
