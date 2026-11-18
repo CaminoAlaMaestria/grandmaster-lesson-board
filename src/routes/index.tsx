@@ -1,9 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import cursoAlumnos from "@/assets/Curso_alumnos.pdf.asset.json";
-import cursoProfes from "@/assets/Curso_Basico_desarrollado_para_colegios.pdf.asset.json";
-import ejercicios from "@/assets/Ejercicios_colegios.pdf.asset.json";
-import finales from "@/assets/Finales_basicos.pdf.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -27,11 +23,6 @@ type Ficha = {
 };
 
 const preview = (id: string) => `https://id-preview--${id}.lovable.app`;
-const lichess = (id: string) => ({
-  etiqueta: `Estudio Lichess ${id}`,
-  url: `https://lichess.org/study/${id}`,
-  ver: `https://lichess.org/study/embed/${id}`,
-});
 
 const SECCIONES: { id: string; icono: string; nombre: string; fichas: Ficha[] }[] = [
   {
@@ -65,10 +56,10 @@ const SECCIONES: { id: string; icono: string; nombre: string; fichas: Ficha[] }[
     nombre: "Clases básicas",
     fichas: [
       {
-        titulo: "Nivel 1 — Primeros pasos",
+        titulo: "Nivel 1 — 100 consejos para mejorar",
         nivel: "Nivel 1",
-        descripcion: "Tres estudios de Lichess para las primeras clases.",
-        enlaces: [lichess("KgyDnUgh"), lichess("iGRsjN6V"), lichess("OhcHLjxl")],
+        descripcion: "Ficha interactiva con los consejos de Rey Enigma: posiciones con flechas, preguntas y jugadas para resolver.",
+        enlaces: [{ etiqueta: "Abrir ficha", url: "/ficha/consejos-rey-enigma" }],
       },
     ],
   },
@@ -78,15 +69,10 @@ const SECCIONES: { id: string; icono: string; nombre: string; fichas: Ficha[] }[
     nombre: "Aperturas, medio juego y finales",
     fichas: [
       {
-        titulo: "Nivel 1 — Material del curso",
+        titulo: "Finales básicos — Nivel 1",
         nivel: "Nivel 1",
-        descripcion: "Curso básico para alumnos y profesores, ejercicios para colegios y finales básicos.",
-        enlaces: [
-          { etiqueta: "Curso para alumnos", url: cursoAlumnos.url, ver: cursoAlumnos.url },
-          { etiqueta: "Curso para profesores", url: cursoProfes.url, ver: cursoProfes.url },
-          { etiqueta: "Ejercicios para colegios", url: ejercicios.url, ver: ejercicios.url },
-          { etiqueta: "Finales básicos", url: finales.url, ver: finales.url },
-        ],
+        descripcion: "Regla del cuadrado, oposición y Rey y peón contra Rey, con preguntas y ejercicios en el tablero.",
+        enlaces: [{ etiqueta: "Abrir ficha", url: "/ficha/finales-basicos-1" }],
       },
     ],
   },
@@ -96,10 +82,10 @@ function Index() {
   const [secciones, setSecciones] = useState(SECCIONES);
   const [editando, setEditando] = useState(false);
   useEffect(() => {
-    const g = localStorage.getItem("aula-secciones");
+    const g = localStorage.getItem("aula-secciones-v2");
     if (g) try { setSecciones(JSON.parse(g)); } catch {}
   }, []);
-  const guardar = (n: typeof SECCIONES) => { setSecciones(n); localStorage.setItem("aula-secciones", JSON.stringify(n)); };
+  const guardar = (n: typeof SECCIONES) => { setSecciones(n); localStorage.setItem("aula-secciones-v2", JSON.stringify(n)); };
   const editarFicha = (i: number, cambio: Partial<Ficha>) =>
     guardar(secciones.map((s) => s.id !== activa ? s : { ...s, fichas: s.fichas.map((f, j) => (j === i ? { ...f, ...cambio } : f)) }));
   const toggleEdicion = () => {
@@ -120,7 +106,7 @@ function Index() {
             <h1 className="font-display text-4xl md:text-5xl">Panel de clases</h1>
             <div className="flex gap-2">
               {editando && (
-                <button onClick={() => { if (confirm("¿Volver al contenido original?")) { localStorage.removeItem("aula-secciones"); setSecciones(SECCIONES); } }}
+                <button onClick={() => { if (confirm("¿Volver al contenido original?")) { localStorage.removeItem("aula-secciones-v2"); setSecciones(SECCIONES); } }}
                   className="rounded-md bg-secondary px-3 py-2 text-sm">Restaurar original</button>
               )}
               <button onClick={toggleEdicion} className="rounded-md border border-border px-3 py-2 text-sm">
@@ -186,6 +172,11 @@ function Index() {
                     >
                       {e.etiqueta}
                     </button>
+                  ) : e.url.startsWith("/ficha/") ? (
+                    <Link key={e.url} to="/ficha/$id" params={{ id: e.url.slice(7) }}
+                      className="rounded-md bg-primary px-4 py-2 text-center text-sm font-medium text-primary-foreground hover:opacity-90">
+                      {e.etiqueta}
+                    </Link>
                   ) : (
                     <a key={e.url} href={e.url} target="_blank" rel="noreferrer"
                       className="rounded-md bg-primary px-4 py-2 text-center text-sm font-medium text-primary-foreground hover:opacity-90">

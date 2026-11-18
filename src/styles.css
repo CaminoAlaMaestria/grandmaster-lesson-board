@@ -40,6 +40,12 @@
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
   --color-background: var(--background);
+  --color-wood: var(--wood);
+  --color-sq-light: var(--sq-light);
+  --color-sq-dark: var(--sq-dark);
+  --color-board-highlight: var(--board-highlight);
+  --color-success: var(--success);
+  --color-success-foreground: var(--success-foreground);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
@@ -76,6 +82,12 @@
 
 :root {
   --radius: 0.625rem;
+  --wood: oklch(0.45 0.08 50);
+  --sq-light: oklch(0.92 0.04 85);
+  --sq-dark: oklch(0.62 0.08 60);
+  --board-highlight: oklch(0.85 0.17 95);
+  --success: oklch(0.6 0.15 150);
+  --success-foreground: oklch(0.99 0 0);
   --background: oklch(1 0 0);
   --foreground: oklch(0.129 0.042 264.695);
   --card: oklch(1 0 0);
