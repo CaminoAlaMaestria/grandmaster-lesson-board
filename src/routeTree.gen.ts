@@ -10,11 +10,23 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as FichaItalianaRouteImport } from './routes/ficha-italiana'
+import { Route as FichaRuyLopezRouteImport } from './routes/ficha-ruy-lopez'
 import { Route as FichaIdRouteImport } from './routes/ficha.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FichaItalianaRoute = FichaItalianaRouteImport.update({
+  id: '/ficha-italiana',
+  path: '/ficha-italiana',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FichaRuyLopezRoute = FichaRuyLopezRouteImport.update({
+  id: '/ficha-ruy-lopez',
+  path: '/ficha-ruy-lopez',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FichaIdRoute = FichaIdRouteImport.update({
@@ -25,27 +37,35 @@ const FichaIdRoute = FichaIdRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/ficha-italiana': typeof FichaItalianaRoute
+  '/ficha-ruy-lopez': typeof FichaRuyLopezRoute
   '/ficha/$id': typeof FichaIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/ficha-italiana': typeof FichaItalianaRoute
+  '/ficha-ruy-lopez': typeof FichaRuyLopezRoute
   '/ficha/$id': typeof FichaIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/ficha-italiana': typeof FichaItalianaRoute
+  '/ficha-ruy-lopez': typeof FichaRuyLopezRoute
   '/ficha/$id': typeof FichaIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/ficha/$id'
+  fullPaths: '/' | '/ficha-italiana' | '/ficha-ruy-lopez' | '/ficha/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/ficha/$id'
-  id: '__root__' | '/' | '/ficha/$id'
+  to: '/' | '/ficha-italiana' | '/ficha-ruy-lopez' | '/ficha/$id'
+  id: '__root__' | '/' | '/ficha-italiana' | '/ficha-ruy-lopez' | '/ficha/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  FichaItalianaRoute: typeof FichaItalianaRoute
+  FichaRuyLopezRoute: typeof FichaRuyLopezRoute
   FichaIdRoute: typeof FichaIdRoute
 }
 
@@ -56,6 +76,20 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ficha-italiana': {
+      id: '/ficha-italiana'
+      path: '/ficha-italiana'
+      fullPath: '/ficha-italiana'
+      preLoaderRoute: typeof FichaItalianaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ficha-ruy-lopez': {
+      id: '/ficha-ruy-lopez'
+      path: '/ficha-ruy-lopez'
+      fullPath: '/ficha-ruy-lopez'
+      preLoaderRoute: typeof FichaRuyLopezRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ficha/$id': {
@@ -70,6 +104,8 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  FichaItalianaRoute: FichaItalianaRoute,
+  FichaRuyLopezRoute: FichaRuyLopezRoute,
   FichaIdRoute: FichaIdRoute,
 }
 export const routeTree = rootRouteImport

@@ -22,7 +22,6 @@ type Ficha = {
   enlaces: { etiqueta: string; url: string; ver?: string | undefined }[];
 };
 
-const preview = (id: string) => `https://id-preview--${id}.lovable.app`;
 
 const SECCIONES: { id: string; icono: string; nombre: string; fichas: Ficha[] }[] = [
   {
@@ -33,7 +32,7 @@ const SECCIONES: { id: string; icono: string; nombre: string; fichas: Ficha[] }[
       {
         titulo: "Ruy López — ajedrez y vida",
         descripcion: "Primer campeón del mundo no oficial (1560, España): biografía, línea de tiempo y partidas.",
-        enlaces: [{ etiqueta: "Abrir ficha", url: preview("c741c007-2b97-45d8-8cff-f7f2f32ac15f") }],
+        enlaces: [{ etiqueta: "Abrir ficha", url: "/ficha-ruy-lopez" }],
       },
     ],
   },
@@ -46,7 +45,7 @@ const SECCIONES: { id: string; icono: string; nombre: string; fichas: Ficha[] }[
         titulo: "Italian Opening Comic Quest",
         nivel: "8–10 años",
         descripcion: "Cómic interactivo para aprender la apertura italiana, con ejercicios al final.",
-        enlaces: [{ etiqueta: "Abrir ficha", url: preview("df5f3419-fe90-4676-a435-e2cc9d2be2ff") }],
+        enlaces: [{ etiqueta: "Abrir ficha", url: "/ficha-italiana" }],
       },
     ],
   },
@@ -82,10 +81,10 @@ function Index() {
   const [secciones, setSecciones] = useState(SECCIONES);
   const [editando, setEditando] = useState(false);
   useEffect(() => {
-    const g = localStorage.getItem("aula-secciones-v2");
+    const g = localStorage.getItem("aula-secciones-v3");
     if (g) try { setSecciones(JSON.parse(g)); } catch {}
   }, []);
-  const guardar = (n: typeof SECCIONES) => { setSecciones(n); localStorage.setItem("aula-secciones-v2", JSON.stringify(n)); };
+  const guardar = (n: typeof SECCIONES) => { setSecciones(n); localStorage.setItem("aula-secciones-v3", JSON.stringify(n)); };
   const editarFicha = (i: number, cambio: Partial<Ficha>) =>
     guardar(secciones.map((s) => s.id !== activa ? s : { ...s, fichas: s.fichas.map((f, j) => (j === i ? { ...f, ...cambio } : f)) }));
   const toggleEdicion = () => {
@@ -106,7 +105,7 @@ function Index() {
             <h1 className="font-display text-4xl md:text-5xl">Panel de clases</h1>
             <div className="flex gap-2">
               {editando && (
-                <button onClick={() => { if (confirm("¿Volver al contenido original?")) { localStorage.removeItem("aula-secciones-v2"); setSecciones(SECCIONES); } }}
+                <button onClick={() => { if (confirm("¿Volver al contenido original?")) { localStorage.removeItem("aula-secciones-v3"); setSecciones(SECCIONES); } }}
                   className="rounded-md bg-secondary px-3 py-2 text-sm">Restaurar original</button>
               )}
               <button onClick={toggleEdicion} className="rounded-md border border-border px-3 py-2 text-sm">
@@ -172,6 +171,11 @@ function Index() {
                     >
                       {e.etiqueta}
                     </button>
+                  ) : e.url === "/ficha-ruy-lopez" || e.url === "/ficha-italiana" ? (
+                    <Link key={e.url} to={e.url}
+                      className="rounded-md bg-primary px-4 py-2 text-center text-sm font-medium text-primary-foreground hover:opacity-90">
+                      {e.etiqueta}
+                    </Link>
                   ) : e.url.startsWith("/ficha/") ? (
                     <Link key={e.url} to="/ficha/$id" params={{ id: e.url.slice(7) }}
                       className="rounded-md bg-primary px-4 py-2 text-center text-sm font-medium text-primary-foreground hover:opacity-90">
