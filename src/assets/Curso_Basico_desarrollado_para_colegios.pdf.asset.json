@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "328b9901-f961-4ae5-847d-65c531117822",
-  "project_id": "b257a1d0-e6f0-4ca1-85b1-2d2afb5287d2",
-  "url": "/__l5e/assets-v1/328b9901-f961-4ae5-847d-65c531117822/Curso_Basico_desarrollado_para_colegios.pdf",
-  "r2_key": "a/v1/b257a1d0-e6f0-4ca1-85b1-2d2afb5287d2/328b9901-f961-4ae5-847d-65c531117822/Curso_Basico_desarrollado_para_colegios.pdf",
-  "original_filename": "Curso_Basico_desarrollado_para_colegios.pdf",
-  "size": 430018,
   "content_type": "application/pdf",
-  "created_at": "2026-11-18T17:47:30Z"
+  "created_at": "2026-11-18T17:47:30Z",
+  "original_filename": "Curso_Basico_desarrollado_para_colegios.pdf",
+  "project_id": "10915215-2efc-4515-9e4d-dddbeb63d154",
+  "r2_key": "a/v1/10915215-2efc-4515-9e4d-dddbeb63d154/328b9901-f961-4ae5-847d-65c531117822/Curso_Basico_desarrollado_para_colegios.pdf",
+  "size": 430018,
+  "url": "/__l5e/assets-v1/328b9901-f961-4ae5-847d-65c531117822/Curso_Basico_desarrollado_para_colegios.pdf",
+  "version": 1
 }
