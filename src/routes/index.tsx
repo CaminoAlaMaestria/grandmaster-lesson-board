@@ -34,6 +34,11 @@ const SECCIONES: { id: string; icono: string; nombre: string; fichas: Ficha[] }[
         descripcion: "Primer campeón del mundo no oficial (1560, España): biografía, línea de tiempo y partidas.",
         enlaces: [{ etiqueta: "Abrir ficha", url: "/ficha-ruy-lopez" }],
       },
+      {
+        titulo: "Maestros italianos — Boi, Leonardo y Greco",
+        descripcion: "Siglos XVI y XVII: sus vidas con partidas, la Apertura Italiana, una celada, su canción y su legado.",
+        enlaces: [{ etiqueta: "Abrir ficha", url: "/ficha-maestros-italianos" }],
+      },
     ],
   },
   {
@@ -82,7 +87,18 @@ function Index() {
   const [editando, setEditando] = useState(false);
   useEffect(() => {
     const g = localStorage.getItem("aula-secciones-v3");
-    if (g) try { setSecciones(JSON.parse(g)); } catch {}
+    if (g) try {
+      // Respeta lo editado y añade las fichas nuevas que aún no estaban guardadas.
+      const guardadas = JSON.parse(g) as typeof SECCIONES;
+      const nueva = "/ficha-maestros-italianos";
+      const tiene = guardadas.some((s) => s.fichas.some((f) => f.enlaces.some((e) => e.url === nueva)));
+      if (!tiene) {
+        const ficha = SECCIONES.flatMap((s) => s.fichas).find((f) => f.enlaces.some((e) => e.url === nueva));
+        const sec = guardadas.find((s) => s.id === SECCIONES[0]!.id);
+        if (ficha && sec) sec.fichas.push(ficha);
+      }
+      setSecciones(guardadas);
+    } catch {}
   }, []);
   const guardar = (n: typeof SECCIONES) => { setSecciones(n); localStorage.setItem("aula-secciones-v3", JSON.stringify(n)); };
   const editarFicha = (i: number, cambio: Partial<Ficha>) =>
@@ -180,7 +196,7 @@ function Index() {
                     >
                       {e.etiqueta}
                     </button>
-                  ) : e.url === "/ficha-ruy-lopez" || e.url === "/ficha-italiana" ? (
+                  ) : e.url === "/ficha-ruy-lopez" || e.url === "/ficha-italiana" || e.url === "/ficha-maestros-italianos" ? (
                     <Link key={e.url} to={e.url}
                       className="rounded-md bg-primary px-4 py-2 text-center text-sm font-medium text-primary-foreground hover:opacity-90">
                       {e.etiqueta}

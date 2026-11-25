@@ -7,6 +7,8 @@
 - [x] Adaptación para déficit de atención: texto a trozos, lectura en voz alta, pausas, refuerzo positivo
 - [x] Icono de la app (caballero azul) en la pestaña, el panel y para instalarla
 - [x] Panel usable sin internet: fuentes locales, caché de páginas y archivos, manifiesto instalable
+- [x] Ficha Maestros italianos (Boi, Leonardo, Greco): vidas con acertijos, Apertura Italiana, celada, canción sin internet, curiosidades y legado
+- [x] Prompt de canción con IA de los maestros italianos (entregado en el chat)
 - [ ] Reservado para fichas futuras: estudios KgyDnUgh e iGRsjN6V (privados), Curso alumnos, Curso profesores, Ejercicios colegios, resto de Finales
 - [ ] Comprobar el panel sin internet en la app publicada (aquí el servidor de prueba de la copia compilada falla)
 - [ ] Podcast de Ruy López: el audio está en iVoox, necesita internet; buscar una copia local si se quiere sin conexión

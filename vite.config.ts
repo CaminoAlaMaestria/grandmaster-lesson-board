@@ -35,7 +35,7 @@ export default defineConfig({
         "icons/maskable-512.png",
       ],
       workbox: {
-        globPatterns: ["**/*.{js,css,html,svg,png,ico,txt,json,woff2}"],
+        globPatterns: ["**/*.{js,css,html,svg,png,ico,txt,json,woff2,m4a,jpg}"],
         maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
         cleanupOutdatedCaches: true,
         // Sin esta página de respaldo las visitas siguen yendo a la red primero.

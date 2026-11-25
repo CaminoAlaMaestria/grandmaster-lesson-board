@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as FichaItalianaRouteImport } from './routes/ficha-italiana'
+import { Route as FichaMaestrosItalianosRouteImport } from './routes/ficha-maestros-italianos'
 import { Route as FichaRuyLopezRouteImport } from './routes/ficha-ruy-lopez'
 import { Route as FichaIdRouteImport } from './routes/ficha.$id'
 
@@ -22,6 +23,11 @@ const IndexRoute = IndexRouteImport.update({
 const FichaItalianaRoute = FichaItalianaRouteImport.update({
   id: '/ficha-italiana',
   path: '/ficha-italiana',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FichaMaestrosItalianosRoute = FichaMaestrosItalianosRouteImport.update({
+  id: '/ficha-maestros-italianos',
+  path: '/ficha-maestros-italianos',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FichaRuyLopezRoute = FichaRuyLopezRouteImport.update({
@@ -38,12 +44,14 @@ const FichaIdRoute = FichaIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/ficha-italiana': typeof FichaItalianaRoute
+  '/ficha-maestros-italianos': typeof FichaMaestrosItalianosRoute
   '/ficha-ruy-lopez': typeof FichaRuyLopezRoute
   '/ficha/$id': typeof FichaIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/ficha-italiana': typeof FichaItalianaRoute
+  '/ficha-maestros-italianos': typeof FichaMaestrosItalianosRoute
   '/ficha-ruy-lopez': typeof FichaRuyLopezRoute
   '/ficha/$id': typeof FichaIdRoute
 }
@@ -51,20 +59,38 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/ficha-italiana': typeof FichaItalianaRoute
+  '/ficha-maestros-italianos': typeof FichaMaestrosItalianosRoute
   '/ficha-ruy-lopez': typeof FichaRuyLopezRoute
   '/ficha/$id': typeof FichaIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/ficha-italiana' | '/ficha-ruy-lopez' | '/ficha/$id'
+  fullPaths:
+    | '/'
+    | '/ficha-italiana'
+    | '/ficha-maestros-italianos'
+    | '/ficha-ruy-lopez'
+    | '/ficha/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/ficha-italiana' | '/ficha-ruy-lopez' | '/ficha/$id'
-  id: '__root__' | '/' | '/ficha-italiana' | '/ficha-ruy-lopez' | '/ficha/$id'
+  to:
+    | '/'
+    | '/ficha-italiana'
+    | '/ficha-maestros-italianos'
+    | '/ficha-ruy-lopez'
+    | '/ficha/$id'
+  id:
+    | '__root__'
+    | '/'
+    | '/ficha-italiana'
+    | '/ficha-maestros-italianos'
+    | '/ficha-ruy-lopez'
+    | '/ficha/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   FichaItalianaRoute: typeof FichaItalianaRoute
+  FichaMaestrosItalianosRoute: typeof FichaMaestrosItalianosRoute
   FichaRuyLopezRoute: typeof FichaRuyLopezRoute
   FichaIdRoute: typeof FichaIdRoute
 }
@@ -83,6 +109,13 @@ declare module '@tanstack/react-router' {
       path: '/ficha-italiana'
       fullPath: '/ficha-italiana'
       preLoaderRoute: typeof FichaItalianaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ficha-maestros-italianos': {
+      id: '/ficha-maestros-italianos'
+      path: '/ficha-maestros-italianos'
+      fullPath: '/ficha-maestros-italianos'
+      preLoaderRoute: typeof FichaMaestrosItalianosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ficha-ruy-lopez': {
@@ -105,6 +138,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   FichaItalianaRoute: FichaItalianaRoute,
+  FichaMaestrosItalianosRoute: FichaMaestrosItalianosRoute,
   FichaRuyLopezRoute: FichaRuyLopezRoute,
   FichaIdRoute: FichaIdRoute,
 }

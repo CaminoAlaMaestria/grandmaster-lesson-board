@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { MeridaBoard } from "./MeridaBoard";
-import { TIMELINE } from "@/lib/ruy-data";
+import { TIMELINE as RUY_TIMELINE, type Milestone } from "@/lib/ruy-data";
 
 function Card({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return <div className={`rounded-3xl border-4 border-border bg-card p-6 shadow-lg ${className}`}>{children}</div>;
 }
 
 /** Cronología con acertijos: cada hito se desbloquea resolviendo el anterior. */
-export function PuzzleTimeline() {
+export function PuzzleTimeline({ timeline: TIMELINE = RUY_TIMELINE, finalText }: { timeline?: Milestone[]; finalText?: string } = {}) {
   const [open, setOpen] = useState(0);
   const [solved, setSolved] = useState<number[]>([]);
   const [wrong, setWrong] = useState<number | null>(null);
@@ -122,7 +122,7 @@ export function PuzzleTimeline() {
           <div className="text-8xl">🏆</div>
           <h3 className="mt-2 text-4xl font-bold text-primary">¡ENHORABUENA, GRAN MAESTRO!</h3>
           <p className="mt-3 text-xl leading-relaxed">
-            Has recorrido toda la carrera de Ruy López resolviendo cada acertijo como él: con cabeza, valentía y ganas de aprender. 🇪🇸
+            {finalText ?? "Has recorrido toda la carrera de Ruy López resolviendo cada acertijo como él: con cabeza, valentía y ganas de aprender. 🇪🇸"}
           </p>
           <p className="mt-2 text-xl">¡Ahora conoces la historia del primer campeón del ajedrez de arriba a abajo! 🥇👑</p>
         </Card>
