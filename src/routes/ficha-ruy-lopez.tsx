@@ -1,9 +1,8 @@
 import { AyudaTDAH } from "@/components/AyudaTDAH";
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import portrait from "@/assets/ruy-lopez.png";
 import { MeridaBoard } from "@/components/ruy/MeridaBoard";
-import { PodcastPlayer } from "@/components/ruy/PodcastPlayer";
 import { PuzzleTimeline } from "@/components/ruy/PuzzleTimeline";
 import { Legacy } from "@/components/ruy/Legacy";
 import { FACTS, MOVES, boardAt } from "@/lib/ruy-data";
@@ -32,7 +31,7 @@ const TABS = [
   { id: "bio", label: "👤 ¿Quién era?" },
   { id: "time", label: "⏳ Su vida 🧩" },
   { id: "board", label: "♟️ ¡A jugar!" },
-  { id: "podcast", label: "🎧 Podcast" },
+  { id: "podcast", label: "🎵 Canción" },
   { id: "facts", label: "🤩 Curiosidades" },
   { id: "legado", label: "🏛️ Su legado" },
 ] as const;
@@ -64,7 +63,7 @@ function Index() {
         {tab === "bio" && <Bio />}
         {tab === "time" && <PuzzleTimeline />}
         {tab === "board" && <Viewer />}
-        {tab === "podcast" && <PodcastPlayer />}
+        {tab === "podcast" && <Cancion />}
         {tab === "facts" && <Facts />}
         {tab === "legado" && <Legacy />}
       </main>
@@ -191,4 +190,26 @@ function Facts() {
 
 function Pagina() {
   return <AyudaTDAH><Index /></AyudaTDAH>;
+}
+
+// Canción guardada dentro de la app (public/media) para sonar sin internet.
+const CANCION = "/media/cancion-ruy-lopez.m4a";
+
+function Cancion() {
+  const [src, setSrc] = useState(CANCION);
+  useEffect(() => {
+    let url: string | null = null;
+    fetch(CANCION).then((r) => (r.ok ? r.blob() : null)).then((b) => {
+      if (b) { url = URL.createObjectURL(b); setSrc(url); }
+    }).catch(() => {});
+    return () => { if (url) URL.revokeObjectURL(url); };
+  }, []);
+  return (
+    <Card className="mx-auto max-w-xl text-center">
+      <img src={portrait} alt="Retrato de Ruy López" width={360} height={360} className="mx-auto w-full max-w-sm rounded-3xl border-4 border-gold shadow-xl" />
+      <h2 className="mt-4 text-3xl font-bold text-primary">🎵 La canción de Ruy López</h2>
+      <p className="mt-2 text-lg text-muted-foreground">¡El rey del tablero en 3 minutos! Funciona sin internet.</p>
+      <audio controls preload="auto" src={src} className="mt-5 w-full">Tu navegador no puede reproducir audio.</audio>
+    </Card>
+  );
 }
