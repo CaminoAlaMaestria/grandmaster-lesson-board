@@ -2,6 +2,7 @@ import { AyudaTDAH } from "@/components/AyudaTDAH";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import portrait from "@/assets/ruy-lopez.png";
+import { PodcastPlayer } from "@/components/ruy/PodcastPlayer";
 import { MeridaBoard } from "@/components/ruy/MeridaBoard";
 import { PuzzleTimeline } from "@/components/ruy/PuzzleTimeline";
 import { Legacy } from "@/components/ruy/Legacy";
@@ -32,6 +33,7 @@ const TABS = [
   { id: "time", label: "⏳ Su vida 🧩" },
   { id: "board", label: "♟️ ¡A jugar!" },
   { id: "podcast", label: "🎵 Canción" },
+  { id: "ivoox", label: "🎧 Podcast" },
   { id: "facts", label: "🤩 Curiosidades" },
   { id: "legado", label: "🏛️ Su legado" },
 ] as const;
@@ -64,6 +66,7 @@ function Index() {
         {tab === "time" && <PuzzleTimeline />}
         {tab === "board" && <Viewer />}
         {tab === "podcast" && <Cancion />}
+        {tab === "ivoox" && <PodcastPlayer />}
         {tab === "facts" && <Facts />}
         {tab === "legado" && <Legacy />}
       </main>
