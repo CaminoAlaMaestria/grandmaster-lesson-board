@@ -472,5 +472,493 @@ export const FICHAS: Record<string, FichaInteractiva> = {
     "correcta": 1
    }
   ]
+ },
+ "reglas-especiales-2": {
+  "titulo": "Nivel 2 — Jugadas especiales, mates rápidos y tablas",
+  "fuente": "Curso de ajedrez básico para alumnos (FEDA, Daniel Escobar)",
+  "pasos": [
+   {
+    "tipo": "texto",
+    "titulo": "Jugadas especiales",
+    "texto": "Hoy aprenderás el enroque y la coronación. Después verás los mates rápidos que hay que evitar. Y al final, cuándo una partida es tablas.",
+    "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+   },
+   {
+    "tipo": "texto",
+    "titulo": "El enroque",
+    "texto": "El enroque mueve el rey y la torre a la vez. Se hace con una mano y tocando primero el rey. Corto se escribe 0-0 y largo 0-0-0.",
+    "fen": "r3k2r/pppq1ppp/2npbn2/2b1p3/2B1P3/2NPBN2/PPPQ1PPP/R3K2R w KQkq - 0 1",
+    "flechas": [
+     "e1g1",
+     "h1f1",
+     "e1c1",
+     "a1d1"
+    ],
+    "marcas": [
+     "g1",
+     "c1"
+    ]
+   },
+   {
+    "tipo": "quiz",
+    "titulo": "¿Cuándo NO puedes enrocar?",
+    "texto": "Piensa en las reglas del enroque.",
+    "opciones": [
+     "Si ya has movido el rey o esa torre",
+     "Si tienes los alfiles en casa",
+     "Si ya has jugado 10 jugadas"
+    ],
+    "correcta": 0
+   },
+   {
+    "tipo": "quiz",
+    "titulo": "Otra regla del enroque",
+    "texto": "El rey está en jaque. ¿Puede enrocar?",
+    "opciones": [
+     "Sí, para escapar",
+     "No, primero hay que salir del jaque",
+     "Solo el enroque largo"
+    ],
+    "correcta": 1
+   },
+   {
+    "tipo": "jugada",
+    "titulo": "¡Te toca! Enroca corto",
+    "texto": "Juegan las blancas. Pon tu rey a salvo con el enroque corto: toca el rey y llévalo dos casillas.",
+    "fen": "r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",
+    "sol": [
+     "e1g1"
+    ],
+    "pista": "Toca el rey de e1 y llévalo a g1."
+   },
+   {
+    "tipo": "texto",
+    "titulo": "Coronar",
+    "texto": "Cuando un peón llega al final del tablero se cambia por otra pieza. Casi siempre elegimos la dama. ¡Nunca puede ser un rey!",
+    "fen": "8/4P3/8/8/2k5/8/8/4K3 w - - 0 1",
+    "flechas": [
+     "e7e8"
+    ],
+    "marcas": [
+     "e8"
+    ]
+   },
+   {
+    "tipo": "jugada",
+    "titulo": "¡Te toca! Corona",
+    "texto": "Juegan las blancas. Lleva el peón al final y conviértelo en dama.",
+    "fen": "8/4P3/8/8/2k5/8/8/4K3 w - - 0 1",
+    "sol": [
+     "e7e8"
+    ],
+    "pista": "Avanza el peón de e7 a e8."
+   },
+   {
+    "tipo": "texto",
+    "titulo": "Mate del loco",
+    "texto": "Es el mate más rápido: solo 2 jugadas. Pasa si las blancas abren su rey con f3 y g4.",
+    "fen": "rnb1kbnr/pppp1ppp/8/4p3/6Pq/5P2/PPPPP2P/RNBQKBNR w KQkq - 1 3",
+    "flechas": [
+     "d8h4"
+    ],
+    "marcas": [
+     "e1"
+    ]
+   },
+   {
+    "tipo": "jugada",
+    "titulo": "¡Te toca! Mate del loco",
+    "texto": "Juegan las negras. Las blancas jugaron f3 y g4. ¡Da mate en una!",
+    "fen": "rnbqkbnr/pppp1ppp/8/4p3/6P1/5P2/PPPPP2P/RNBQKBNR b KQkq g3 0 2",
+    "sol": [
+     "d8h4"
+    ],
+    "pista": "La dama negra va a h4."
+   },
+   {
+    "tipo": "texto",
+    "titulo": "Mate del pastor",
+    "texto": "La dama y el alfil atacan juntos el peón de f7. Solo lo defiende el rey. ¡Cuidado con las amenazas!",
+    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4",
+    "flechas": [
+     "h5f7",
+     "c4f7"
+    ],
+    "marcas": [
+     "f7"
+    ]
+   },
+   {
+    "tipo": "jugada",
+    "titulo": "¡Te toca! Mate del pastor",
+    "texto": "Juegan las blancas. Las negras no vieron la amenaza. Da mate.",
+    "fen": "r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4",
+    "sol": [
+     "h5f7"
+    ],
+    "pista": "Come en f7 con la dama: el alfil la protege."
+   },
+   {
+    "tipo": "quiz",
+    "titulo": "¿Cómo se evita el pastor?",
+    "texto": "¿Qué casilla tienes que vigilar?",
+    "opciones": [
+     "La casilla f7 (f2 si eres blanco)",
+     "La casilla a7",
+     "La casilla h8"
+    ],
+    "correcta": 0
+   },
+   {
+    "tipo": "texto",
+    "titulo": "Tablas por ahogado",
+    "texto": "Si al que le toca no tiene ninguna jugada y no está en jaque, es ahogado. ¡Es tablas, nadie gana!",
+    "fen": "7k/5Q2/6K1/8/8/8/8/8 b - - 0 1",
+    "marcas": [
+     "h8",
+     "g8",
+     "g7",
+     "h7"
+    ]
+   },
+   {
+    "tipo": "quiz",
+    "titulo": "¿Esto es mate o ahogado?",
+    "texto": "Juegan las negras. Su rey no está en jaque y no puede moverse.",
+    "opciones": [
+     "Mate",
+     "Ahogado: tablas",
+     "Ganan las negras"
+    ],
+    "correcta": 1
+   },
+   {
+    "tipo": "quiz",
+    "titulo": "Rey contra rey y caballo",
+    "texto": "Un bando solo tiene rey. El otro, rey y caballo.",
+    "opciones": [
+     "Ganan las del caballo",
+     "Tablas: no se puede dar mate",
+     "Hay que seguir 50 jugadas"
+    ],
+    "correcta": 1
+   },
+   {
+    "tipo": "quiz",
+    "titulo": "Jugadas ilegales",
+    "texto": "¿Qué pasa si haces 3 jugadas ilegales?",
+    "opciones": [
+     "No pasa nada",
+     "Pierdes la partida",
+     "Repites la jugada"
+    ],
+    "correcta": 1
+   }
+  ]
+ },
+ "mates-frecuentes-3": {
+  "titulo": "Nivel 3 — Mates frecuentes",
+  "fuente": "Curso de ajedrez básico para profesores (FEDA, Daniel Escobar)",
+  "pasos": [
+   {
+    "tipo": "texto",
+    "titulo": "Mates con nombre",
+    "texto": "Hay mates que se repiten mucho. Les ponemos nombre para recordarlos. ¡Vamos a aprender seis!",
+    "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+   },
+   {
+    "tipo": "texto",
+    "titulo": "Mate del beso",
+    "texto": "La dama da mate pegada al rey. Otra pieza la defiende para que el rey no se la coma.",
+    "fen": "k7/1Q6/1K6/8/8/8/8/8 b - - 0 1",
+    "marcas": [
+     "b7",
+     "a8"
+    ]
+   },
+   {
+    "tipo": "jugada",
+    "titulo": "¡Te toca! Mate del beso",
+    "texto": "Juegan las blancas. Pon la dama pegada al rey negro, defendida por tu rey.",
+    "fen": "k7/3Q4/1K6/8/8/8/8/8 w - - 0 1",
+    "sol": [
+     "d7b7",
+     "d7a7"
+    ],
+    "pista": "La dama va a b7: tu rey la defiende."
+   },
+   {
+    "tipo": "texto",
+    "titulo": "Mate del tubo",
+    "texto": "El rey está enrocado y sus peones le tapan la salida. Una torre en la última fila da mate.",
+    "fen": "3R2k1/5ppp/8/8/8/8/5PPP/6K1 b - - 0 1",
+    "flechas": [
+     "d8g8"
+    ],
+    "marcas": [
+     "f7",
+     "g7",
+     "h7"
+    ]
+   },
+   {
+    "tipo": "jugada",
+    "titulo": "¡Te toca! Mate del tubo",
+    "texto": "Juegan las blancas. Los peones negros encierran a su rey. ¡Aprovéchalo!",
+    "fen": "6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1",
+    "sol": [
+     "d1d8"
+    ],
+    "pista": "La torre sube hasta d8."
+   },
+   {
+    "tipo": "quiz",
+    "titulo": "¿Cómo se evita el tubo?",
+    "texto": "Piensa en la salida del rey.",
+    "opciones": [
+     "Moviendo un peón para hacerle una casilla al rey",
+     "Sacando el caballo",
+     "No se puede evitar"
+    ],
+    "correcta": 0
+   },
+   {
+    "tipo": "texto",
+    "titulo": "Mate del pasillo",
+    "texto": "La torre da mate en la columna del borde (a o h). El otro rey le cierra las salidas.",
+    "fen": "8/8/8/5K1k/8/8/8/7R b - - 0 1",
+    "flechas": [
+     "h1h5"
+    ],
+    "marcas": [
+     "g4",
+     "g5",
+     "g6"
+    ]
+   },
+   {
+    "tipo": "jugada",
+    "titulo": "¡Te toca! Mate del pasillo",
+    "texto": "Juegan las blancas. Tu rey ya cierra las salidas. Da mate con la torre.",
+    "fen": "8/8/8/5K1k/8/8/8/R7 w - - 0 1",
+    "sol": [
+     "a1h1"
+    ],
+    "pista": "La torre va a la columna h."
+   },
+   {
+    "tipo": "texto",
+    "titulo": "Mate de la escalera",
+    "texto": "Dos torres suben como por una escalera: una corta la fila y la otra da mate.",
+    "fen": "1R4k1/R7/8/8/8/8/8/6K1 b - - 0 1",
+    "flechas": [
+     "a7h7",
+     "b8g8"
+    ]
+   },
+   {
+    "tipo": "jugada",
+    "titulo": "¡Te toca! Escalera",
+    "texto": "Juegan las blancas. La torre de a7 ya corta la fila 7. Da mate con la otra.",
+    "fen": "6k1/R7/8/8/8/8/8/1R4K1 w - - 0 1",
+    "sol": [
+     "b1b8"
+    ],
+    "pista": "La torre de b1 sube a b8."
+   },
+   {
+    "tipo": "texto",
+    "titulo": "Mate de la coz",
+    "texto": "El caballo da el mate. El rey está encerrado por sus propias piezas.",
+    "fen": "6rk/5Npp/8/8/8/8/8/6K1 b - - 0 1",
+    "marcas": [
+     "f7",
+     "h8"
+    ]
+   },
+   {
+    "tipo": "jugada",
+    "titulo": "¡Te toca! La coz",
+    "texto": "Juegan las blancas. El rey negro no tiene casillas. ¡Salta con el caballo!",
+    "fen": "6rk/6pp/8/6N1/8/8/8/6K1 w - - 0 1",
+    "sol": [
+     "g5f7"
+    ],
+    "pista": "El caballo salta a f7."
+   },
+   {
+    "tipo": "texto",
+    "titulo": "Mate árabe",
+    "texto": "La torre da mate pegada al rey y el caballo la defiende.",
+    "fen": "7k/7R/5N2/8/8/8/8/6K1 b - - 0 1",
+    "marcas": [
+     "h7",
+     "g8"
+    ]
+   },
+   {
+    "tipo": "jugada",
+    "titulo": "¡Te toca! Mate árabe",
+    "texto": "Juegan las blancas. El caballo vigila h7 y g8. Da mate con la torre.",
+    "fen": "7k/R7/5N2/8/8/8/8/6K1 w - - 0 1",
+    "sol": [
+     "a7h7"
+    ],
+    "pista": "La torre va a h7."
+   },
+   {
+    "tipo": "quiz",
+    "titulo": "¿Quién da el mate de la coz?",
+    "texto": "Recuerda los nombres.",
+    "opciones": [
+     "La torre",
+     "El caballo",
+     "El peón"
+    ],
+    "correcta": 1
+   }
+  ]
+ },
+ "tacticas-1": {
+  "titulo": "Medio juego — Tácticas Nivel 1",
+  "fuente": "Curso de ajedrez básico para profesores (FEDA, Daniel Escobar)",
+  "pasos": [
+   {
+    "tipo": "texto",
+    "titulo": "Golpes tácticos",
+    "texto": "Una táctica obliga al rival. Solo hay dos formas de obligar: dar jaque o comer una pieza.",
+    "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+   },
+   {
+    "tipo": "texto",
+    "titulo": "El doble",
+    "texto": "Una pieza ataca dos piezas a la vez. El rival solo puede salvar una.",
+    "fen": "r3k3/2N5/8/8/8/8/8/4K3 b - - 0 1",
+    "flechas": [
+     "c7e8",
+     "c7a8"
+    ]
+   },
+   {
+    "tipo": "jugada",
+    "titulo": "¡Te toca! Doble de caballo",
+    "texto": "Juegan las blancas. Ataca al rey y a la torre a la vez.",
+    "fen": "r3k3/8/8/1N6/8/8/8/4K3 w - - 0 1",
+    "sol": [
+     "b5c7"
+    ],
+    "pista": "El caballo salta a c7."
+   },
+   {
+    "tipo": "texto",
+    "titulo": "La clavada",
+    "texto": "Una pieza no se puede mover porque detrás está el rey.",
+    "fen": "4k3/8/2n5/1B6/8/8/8/4K3 b - - 0 1",
+    "flechas": [
+     "b5e8"
+    ],
+    "marcas": [
+     "c6"
+    ]
+   },
+   {
+    "tipo": "jugada",
+    "titulo": "¡Te toca! Clava el caballo",
+    "texto": "Juegan las blancas. Usa el alfil para clavar el caballo contra su rey.",
+    "fen": "4k3/8/2n5/8/8/8/8/4KB2 w - - 0 1",
+    "sol": [
+     "f1b5"
+    ],
+    "pista": "El alfil va a b5."
+   },
+   {
+    "tipo": "quiz",
+    "titulo": "Caballo clavado al rey",
+    "texto": "¿Puede moverse el caballo clavado?",
+    "opciones": [
+     "Sí, cuando quiera",
+     "No: dejaría a su rey en jaque",
+     "Solo hacia atrás"
+    ],
+    "correcta": 1
+   },
+   {
+    "tipo": "texto",
+    "titulo": "Rayos X",
+    "texto": "Damos jaque a través del rey. Cuando el rey se aparta, comemos la pieza de detrás.",
+    "fen": "8/8/8/8/q3k2R/8/8/6K1 b - - 0 1",
+    "flechas": [
+     "h4e4",
+     "e4a4"
+    ],
+    "marcas": [
+     "a4"
+    ]
+   },
+   {
+    "tipo": "jugada",
+    "titulo": "¡Te toca! Rayos X",
+    "texto": "Juegan las blancas. Da jaque con la torre para ganar la dama de detrás.",
+    "fen": "8/8/8/8/q3k3/8/8/6KR w - - 0 1",
+    "sol": [
+     "h1h4"
+    ],
+    "pista": "La torre va a h4."
+   },
+   {
+    "tipo": "texto",
+    "titulo": "Jaque a la descubierta",
+    "texto": "Mueves una pieza y la de detrás da jaque. ¡La que mueves puede comer lo que quiera!",
+    "fen": "4k3/1B6/8/8/8/8/8/4R1K1 b - - 0 1",
+    "flechas": [
+     "e1e8"
+    ],
+    "marcas": [
+     "b7"
+    ]
+   },
+   {
+    "tipo": "jugada",
+    "titulo": "¡Te toca! Descubierta",
+    "texto": "Juegan las blancas. Mueve el alfil, que la torre dé jaque, y gana la dama.",
+    "fen": "4k3/1q6/8/8/4B3/8/8/4R1K1 w - - 0 1",
+    "sol": [
+     "e4b7"
+    ],
+    "pista": "El alfil come la dama en b7."
+   },
+   {
+    "tipo": "texto",
+    "titulo": "Jaque doble",
+    "texto": "Dos piezas dan jaque a la vez. ¡El rey está obligado a moverse!",
+    "fen": "4k3/8/5N2/8/8/8/8/4R1K1 b - - 0 1",
+    "flechas": [
+     "f6e8",
+     "e1e8"
+    ]
+   },
+   {
+    "tipo": "jugada",
+    "titulo": "¡Te toca! Jaque doble",
+    "texto": "Juegan las blancas. Mueve el caballo para dar jaque con él y con la torre.",
+    "fen": "4k3/8/8/8/4N3/8/8/4R1K1 w - - 0 1",
+    "sol": [
+     "e4f6",
+     "e4d6"
+    ],
+    "pista": "El caballo salta a f6 o a d6."
+   },
+   {
+    "tipo": "quiz",
+    "titulo": "Contra un jaque doble",
+    "texto": "¿Cómo se defiende el rey?",
+    "opciones": [
+     "Tapando con una pieza",
+     "Comiendo una de las dos",
+     "Solo moviendo el rey"
+    ],
+    "correcta": 2
+   }
+  ]
  }
 };

@@ -65,6 +65,18 @@ const SECCIONES: { id: string; icono: string; nombre: string; fichas: Ficha[] }[
         descripcion: "Ficha interactiva con los consejos de Rey Enigma: posiciones con flechas, preguntas y jugadas para resolver.",
         enlaces: [{ etiqueta: "Abrir ficha", url: "/ficha/consejos-rey-enigma" }],
       },
+      {
+        titulo: "Nivel 2 — Jugadas especiales, mates rápidos y tablas",
+        nivel: "Nivel 2",
+        descripcion: "Enroque, coronación, mate del loco y del pastor, ahogado y tipos de tablas, con preguntas y jugadas.",
+        enlaces: [{ etiqueta: "Abrir ficha", url: "/ficha/reglas-especiales-2" }],
+      },
+      {
+        titulo: "Nivel 3 — Mates frecuentes",
+        nivel: "Nivel 3",
+        descripcion: "Mate del beso, del tubo, del pasillo, de la escalera, de la coz y árabe: míralos y dalos tú.",
+        enlaces: [{ etiqueta: "Abrir ficha", url: "/ficha/mates-frecuentes-3" }],
+      },
     ],
   },
   {
@@ -78,6 +90,12 @@ const SECCIONES: { id: string; icono: string; nombre: string; fichas: Ficha[] }[
         descripcion: "Regla del cuadrado, oposición y Rey y peón contra Rey, con preguntas y ejercicios en el tablero.",
         enlaces: [{ etiqueta: "Abrir ficha", url: "/ficha/finales-basicos-1" }],
       },
+      {
+        titulo: "Medio juego — Tácticas Nivel 1",
+        nivel: "Nivel 1",
+        descripcion: "Doble, clavada, rayos X, jaque a la descubierta y jaque doble, con un ejercicio de cada uno.",
+        enlaces: [{ etiqueta: "Abrir ficha", url: "/ficha/tacticas-1" }],
+      },
     ],
   },
 ];
@@ -90,12 +108,13 @@ function Index() {
     if (g) try {
       // Respeta lo editado y añade las fichas nuevas que aún no estaban guardadas.
       const guardadas = JSON.parse(g) as typeof SECCIONES;
-      const nueva = "/ficha-maestros-italianos";
-      const tiene = guardadas.some((s) => s.fichas.some((f) => f.enlaces.some((e) => e.url === nueva)));
-      if (!tiene) {
-        const ficha = SECCIONES.flatMap((s) => s.fichas).find((f) => f.enlaces.some((e) => e.url === nueva));
-        const sec = guardadas.find((s) => s.id === SECCIONES[0]!.id);
-        if (ficha && sec) sec.fichas.push(ficha);
+      for (const base of SECCIONES) {
+        const sec = guardadas.find((s) => s.id === base.id);
+        if (!sec) continue;
+        for (const ficha of base.fichas) {
+          const url = ficha.enlaces[0]?.url;
+          if (url && !guardadas.some((s) => s.fichas.some((f) => f.enlaces.some((e) => e.url === url)))) sec.fichas.push(ficha);
+        }
       }
       setSecciones(guardadas);
     } catch {}
