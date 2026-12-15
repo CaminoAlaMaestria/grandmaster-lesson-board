@@ -1,8 +1,9 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Chess } from "chess.js";
 import { ChessBoard, setPiece } from "@/components/ChessBoard";
 import { FICHAS, type FichaInteractiva, type Paso } from "@/lib/fichas";
+import { juzgarJugada } from "@/lib/ejercicio";
 
 export const Route = createFileRoute("/ficha/$id")({
   loader: ({ params }) => {
@@ -135,7 +136,34 @@ function PasoVista({ paso, editando, editar, acierto }: { paso: Paso; editando: 
     u.lang = "es-ES"; u.rate = 0.9; window.speechSynthesis.speak(u);
   };
 
+  // Ejercicios de varias jugadas: tú mueves, el rival responde solo y sigues.
+  const linea = paso.linea && paso.linea.length > 0 ? paso.linea : null;
+  const [indice, setIndice] = useState(0);
+  const [esperando, setEsperando] = useState(false);
+  const [ultima, setUltima] = useState<string | null>(null);
+  const reloj = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => { if (reloj.current) clearTimeout(reloj.current); }, []);
+  const totalJugadas = linea ? Math.ceil(linea.length / 2) : 1;
+
+  const clicLinea = (sq: string, l: string[]) => {
+    const actual = fen ?? paso.fen;
+    if (!actual || res?.ok || esperando) return;
+    const c = new Chess(actual);
+    const p = c.get(sq as never);
+    if (!sel || (p && p.color === c.turn())) { if (p && p.color === c.turn()) { setSel(sq); setRes(null); } return; }
+    const j = juzgarJugada(actual, l, indice, sel + sq);
+    setSel(null);
+    if (!j.ok) { setIntentos(intentos + 1); setRes({ ok: false, sq }); return; }
+    setFen(j.fen);
+    if (j.terminado) { if (intentos === 0) acierto(); setUltima(null); setRes({ ok: true, sq }); return; }
+    setRes(null); setUltima(sq); setEsperando(true);
+    reloj.current = setTimeout(() => {
+      setFen(j.fenRespuesta ?? j.fen); setUltima(j.casillaRespuesta); setIndice(indice + 2); setEsperando(false);
+    }, 900);
+  };
+
   const clicJugada = (sq: string) => {
+    if (linea) return clicLinea(sq, linea);
     if (!paso.fen || res?.ok) return;
     const c = new Chess(paso.fen);
     const p = c.get(sq as never);
@@ -158,7 +186,7 @@ function PasoVista({ paso, editando, editar, acierto }: { paso: Paso; editando: 
       <div>
         {paso.fen && (
           <ChessBoard fen={editando ? paso.fen : fen ?? paso.fen} marcas={paso.marcas} flechas={paso.tipo === "jugada" && !res?.ok ? [] : paso.flechas}
-            selected={sel} good={res?.ok ? res.sq : null} bad={res && !res.ok ? res.sq : null}
+            selected={sel} good={res?.ok ? res.sq : ultima} bad={res && !res.ok ? res.sq : null}
             onSquare={editando ? clicEditar : paso.tipo === "jugada" ? clicJugada : undefined} />
         )}
         {editando && paso.fen && (
@@ -197,6 +225,8 @@ function PasoVista({ paso, editando, editar, acierto }: { paso: Paso; editando: 
             {paso.tipo === "jugada" && (<>
               <label className="text-xs text-muted-foreground">Jugadas correctas (casilla origen y destino, ej. a2a4)</label>
               <input className={input} value={(paso.sol ?? []).join(", ")} onChange={(e) => editar({ sol: e.target.value.split(/[\s,]+/).filter(Boolean) })} />
+              <label className="text-xs text-muted-foreground">Solución de varias jugadas: tu jugada, respuesta del rival, tu jugada… (ej. e2e8, d8e8, e1e8). Déjalo vacío si es de una sola jugada.</label>
+              <input className={input} value={(paso.linea ?? []).join(", ")} onChange={(e) => editar({ linea: e.target.value.split(/[\s,]+/).filter(Boolean) })} />
               <label className="text-xs text-muted-foreground">Explicación al acertar</label>
               <input className={input} value={paso.pista ?? ""} onChange={(e) => editar({ pista: e.target.value })} />
             </>)}
@@ -234,7 +264,10 @@ function PasoVista({ paso, editando, editar, acierto }: { paso: Paso; editando: 
             )}
             {paso.tipo === "jugada" && visibles >= trozos.length && (
               <div className="mt-5 text-lg">
-                {!res && <p className="text-sm text-muted-foreground">Toca la pieza y luego la casilla de destino.</p>}
+                {linea && !res?.ok && <p className="mb-2 font-semibold" data-testid="jugada-n">Jugada {Math.min(indice / 2 + 1, totalJugadas)} de {totalJugadas}</p>}
+                {linea && esperando && <p className="font-semibold">👏 ¡Bien visto! Ahora responde el rival…</p>}
+                {linea && !esperando && indice > 0 && !res && <p className="font-semibold">👏 ¡Bien! El rival ha respondido. Te toca otra vez: ¡remata!</p>}
+                {!res && !esperando && indice === 0 && <p className="text-sm text-muted-foreground">Toca la pieza y luego la casilla de destino.</p>}
                 {res?.ok && <p className="text-xl font-semibold">🎉 ¡Muy bien! {paso.pista}</p>}
                 {res && !res.ok && <p className="font-semibold">💪 ¡Casi! Inténtalo otra vez.</p>}
                 {res && !res.ok && intentos >= 1 && <p className="mt-2 text-sm text-muted-foreground">💡 Pista: {paso.pista}</p>}

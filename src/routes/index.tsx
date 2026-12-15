@@ -77,6 +77,12 @@ const SECCIONES: { id: string; icono: string; nombre: string; fichas: Ficha[] }[
         descripcion: "Mate del beso, del tubo, del pasillo, de la escalera, de la coz y árabe: míralos y dalos tú.",
         enlaces: [{ etiqueta: "Abrir ficha", url: "/ficha/mates-frecuentes-3" }],
       },
+      {
+        titulo: "Nivel 4 — Mates en 2 y 3 jugadas",
+        nivel: "Nivel 4",
+        descripcion: "Ejercicios más difíciles: tú mueves, el rival responde y tú rematas. Sacrificios de dama, mate de Legal y mate de Réti.",
+        enlaces: [{ etiqueta: "Abrir ficha", url: "/ficha/mates-en-dos-4" }],
+      },
     ],
   },
   {
@@ -95,6 +101,12 @@ const SECCIONES: { id: string; icono: string; nombre: string; fichas: Ficha[] }[
         nivel: "Nivel 1",
         descripcion: "Doble, clavada, rayos X, jaque a la descubierta y jaque doble, con un ejercicio de cada uno.",
         enlaces: [{ etiqueta: "Abrir ficha", url: "/ficha/tacticas-1" }],
+      },
+      {
+        titulo: "Medio juego — Tácticas Nivel 2",
+        nivel: "Nivel 2",
+        descripcion: "Combinaciones de 2 y 3 jugadas: descubierta, quitar al defensor, pieza clavada, doble de caballo y rayos X.",
+        enlaces: [{ etiqueta: "Abrir ficha", url: "/ficha/tacticas-2" }],
       },
     ],
   },

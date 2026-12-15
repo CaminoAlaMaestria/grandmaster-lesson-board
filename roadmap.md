@@ -10,6 +10,7 @@
 - [x] Ficha Maestros italianos (Boi, Leonardo, Greco): vidas con acertijos, Apertura Italiana, celada, canción sin internet, curiosidades y legado
 - [x] Prompt de canción con IA de los maestros italianos (entregado en el chat)
 - [x] Fichas nuevas: Nivel 2 jugadas especiales y tablas, Nivel 3 mates frecuentes, Tácticas Nivel 1
+- [x] Ejercicios de varias jugadas (el rival responde solo) y fichas nuevas: Nivel 4 mates en 2 y 3, Tácticas Nivel 2
 - [ ] Reservado para fichas futuras: estudios KgyDnUgh e iGRsjN6V (privados), Ejercicios colegios, tácticas avanzadas, resto de Finales (torre/dama contra pieza)
 - [ ] Comprobar el panel sin internet en la app publicada (aquí el servidor de prueba de la copia compilada falla)
 - [ ] Podcast de Ruy López: el audio está en iVoox, necesita internet; buscar una copia local si se quiere sin conexión

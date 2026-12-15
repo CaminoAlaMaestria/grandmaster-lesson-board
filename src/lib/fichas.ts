@@ -8,6 +8,8 @@ export type Paso = {
   opciones?: string[] | undefined;
   correcta?: number | undefined;
   sol?: string[] | undefined;
+  /** Solución de varias jugadas: alumno, rival, alumno… Si existe, manda sobre `sol`. */
+  linea?: string[] | undefined;
   pista?: string | undefined;
 };
 export type FichaInteractiva = { titulo: string; fuente: string; pasos: Paso[] };
@@ -958,6 +960,296 @@ export const FICHAS: Record<string, FichaInteractiva> = {
      "Solo moviendo el rey"
     ],
     "correcta": 2
+   }
+  ]
+ },
+ "mates-en-dos-4": {
+  "titulo": "Nivel 4 — Mates en 2 y 3 jugadas",
+  "fuente": "Mates clásicos de Greco, Legal, Damiano y Réti",
+  "pasos": [
+   {
+    "tipo": "texto",
+    "titulo": "Pensar dos jugadas",
+    "texto": "Ahora los ejercicios son más difíciles. No basta con una jugada. Tú mueves y el rival responde solo. Después te toca rematar. Truco: mira primero los jaques.",
+    "fen": "3r2k1/5ppp/1q6/8/8/8/4QPPP/4R1K1 w - - 0 1"
+   },
+   {
+    "tipo": "jugada",
+    "titulo": "Pasillo con regalo",
+    "texto": "Juegan las blancas. Mate en 2 jugadas. El rey negro no tiene aire. ¡Regala la dama!",
+    "fen": "3r2k1/5ppp/1q6/8/8/8/4QPPP/4R1K1 w - - 0 1",
+    "linea": [
+     "e2e8",
+     "d8e8",
+     "e1e8"
+    ],
+    "pista": "La dama va a e8 con jaque. La torre negra se la come y tu torre da mate en e8."
+   },
+   {
+    "tipo": "texto",
+    "titulo": "La atracción",
+    "texto": "A veces regalamos una pieza para llevar al rey a una casilla mala. Eso se llama atracción.",
+    "fen": "5r1k/4N1pp/8/7Q/8/3R4/6PP/6K1 w - - 0 1",
+    "flechas": [
+     "h5h7"
+    ],
+    "marcas": [
+     "h7"
+    ]
+   },
+   {
+    "tipo": "jugada",
+    "titulo": "La dama se sacrifica",
+    "texto": "Juegan las blancas. Mate en 2 jugadas. Lleva al rey negro a la columna de tu torre.",
+    "fen": "5r1k/4N1pp/8/7Q/8/3R4/6PP/6K1 w - - 0 1",
+    "linea": [
+     "h5h7",
+     "h8h7",
+     "d3h3"
+    ],
+    "pista": "La dama come en h7 con jaque. El rey se la come y la torre da mate en h3."
+   },
+   {
+    "tipo": "jugada",
+    "titulo": "Mate de la coz en 2",
+    "texto": "Juegan las blancas. Mate en 2 jugadas. Encierra al rey con sus propias piezas y remata con el caballo.",
+    "fen": "5r1k/6pp/7N/8/2Q5/8/6PP/6K1 w - - 0 1",
+    "linea": [
+     "c4g8",
+     "f8g8",
+     "h6f7"
+    ],
+    "pista": "La dama va a g8 con jaque. La torre tiene que comerla y el caballo da mate en f7."
+   },
+   {
+    "tipo": "quiz",
+    "titulo": "¿Qué miro primero?",
+    "texto": "Para encontrar un mate en 2, ¿qué jugadas miro primero?",
+    "opciones": [
+     "Los jaques y las capturas",
+     "Los peones de la esquina",
+     "Cualquier jugada, da igual"
+    ],
+    "correcta": 0
+   },
+   {
+    "tipo": "texto",
+    "titulo": "La jugada tranquila",
+    "texto": "No siempre hay que dar jaque. A veces una jugada tranquila deja al rey sin salida.",
+    "fen": "5rk1/5p1p/5Pp1/8/8/8/3Q2PP/6K1 w - - 0 1",
+    "marcas": [
+     "g7"
+    ]
+   },
+   {
+    "tipo": "jugada",
+    "titulo": "Prepara el mate",
+    "texto": "Juegan las blancas. Mate en 2 jugadas. Ojo: la primera jugada NO es jaque.",
+    "fen": "5rk1/5p1p/5Pp1/8/8/8/3Q2PP/6K1 w - - 0 1",
+    "linea": [
+     "d2h6",
+     "g8h8",
+     "h6g7"
+    ],
+    "pista": "La dama va a h6. Las negras no pueden parar el mate en g7."
+   },
+   {
+    "tipo": "jugada",
+    "titulo": "Mate árabe en 2",
+    "texto": "Juegan las blancas. Mate en 2 jugadas. La torre y el caballo trabajan juntos. La primera jugada no es jaque.",
+    "fen": "r6k/pp6/5N2/8/8/8/7K/3R4 w - - 0 1",
+    "linea": [
+     "d1d7",
+     "a8g8",
+     "d7h7"
+    ],
+    "pista": "La torre sube a d7. Después da mate en h7, protegida por el caballo."
+   },
+   {
+    "tipo": "jugada",
+    "titulo": "El mate de Legal",
+    "texto": "Las negras acaban de comerse tu dama. ¡No importa! Juegan las blancas y dan mate en 2 jugadas.",
+    "fen": "rn1qkbnr/ppp2p1p/3p2p1/4N3/2B1P3/2N5/PPPP1PPP/R1BbK2R w KQkq - 0 6",
+    "linea": [
+     "c4f7",
+     "e8e7",
+     "c3d5"
+    ],
+    "pista": "El alfil come en f7 con jaque. El rey va a e7 y el caballo da mate en d5."
+   },
+   {
+    "tipo": "jugada",
+    "titulo": "Mate en 3: la torre abre camino",
+    "texto": "Juegan las blancas. Mate en 3 jugadas. Regala la torre para que tu dama llegue a la columna h.",
+    "fen": "5rk1/6p1/4p1P1/8/8/5P2/1K6/3Q3R w - - 0 1",
+    "linea": [
+     "h1h8",
+     "g8h8",
+     "d1h1",
+     "h8g8",
+     "h1h7"
+    ],
+    "pista": "Torre a h8 con jaque. Después la dama da jaque en h1 y mate en h7."
+   },
+   {
+    "tipo": "jugada",
+    "titulo": "Reto final: el mate de Réti",
+    "texto": "Partida real de 1910. Juegan las blancas. Mate en 3 jugadas. Sacrifica la dama y usa el jaque doble.",
+    "fen": "rnb1kb1r/pp3ppp/2p5/4q3/4n3/3Q4/PPPB1PPP/2KR1BNR w kq - 0 9",
+    "linea": [
+     "d3d8",
+     "e8d8",
+     "d2g5",
+     "d8c7",
+     "g5d8"
+    ],
+    "pista": "La dama va a d8 con jaque. Después el alfil va a g5 con jaque doble y da mate en d8."
+   },
+   {
+    "tipo": "quiz",
+    "titulo": "¿Para qué regalar la dama?",
+    "texto": "En estos mates, ¿para qué regalamos la dama?",
+    "opciones": [
+     "Para atraer o desviar una pieza y dar mate",
+     "Para tener menos piezas",
+     "Para hacer tablas"
+    ],
+    "correcta": 0
+   }
+  ]
+ },
+ "tacticas-2": {
+  "titulo": "Medio juego — Tácticas Nivel 2",
+  "fuente": "Combinaciones de 2 y 3 jugadas con las tácticas del Nivel 1",
+  "pasos": [
+   {
+    "tipo": "texto",
+    "titulo": "Las combinaciones",
+    "texto": "Una combinación une varias jugadas seguidas. Primero preparas y después ganas. Tú mueves y el rival responde solo. Después sigues tú.",
+    "fen": "r4rk1/5ppp/8/3q4/8/3B4/5PPP/3Q1RK1 w - - 0 1"
+   },
+   {
+    "tipo": "jugada",
+    "titulo": "Descubierta con jaque",
+    "texto": "Juegan las blancas. Tu alfil tapa a tu dama. Quítalo con jaque y gana la dama negra.",
+    "fen": "r4rk1/5ppp/8/3q4/8/3B4/5PPP/3Q1RK1 w - - 0 1",
+    "linea": [
+     "d3h7",
+     "g8h7",
+     "d1d5"
+    ],
+    "pista": "El alfil come en h7 con jaque. Después tu dama se come la dama en d5."
+   },
+   {
+    "tipo": "texto",
+    "titulo": "Quitar al defensor",
+    "texto": "El caballo negro defiende a su alfil. Si eliminas al defensor, el alfil se queda solo.",
+    "fen": "2r3k1/5pp1/5n1p/3b2B1/8/6NP/5PP1/3R2K1 w - - 0 1",
+    "flechas": [
+     "f6d5"
+    ],
+    "marcas": [
+     "d5"
+    ]
+   },
+   {
+    "tipo": "jugada",
+    "titulo": "Elimina al defensor",
+    "texto": "Juegan las blancas. Gana una pieza en 2 jugadas. Primero quita al caballo que defiende.",
+    "fen": "2r3k1/5pp1/5n1p/3b2B1/8/6NP/5PP1/3R2K1 w - - 0 1",
+    "linea": [
+     "g5f6",
+     "g7f6",
+     "d1d5"
+    ],
+    "pista": "El alfil come el caballo de f6. Después la torre se come el alfil de d5."
+   },
+   {
+    "tipo": "jugada",
+    "titulo": "Ataca a la pieza clavada",
+    "texto": "El caballo negro está clavado: detrás está su rey. Juegan las blancas. Atácalo con un peón y cómetelo.",
+    "fen": "4k3/5p2/3p4/4n3/8/8/5PP1/4R1K1 w - - 0 1",
+    "linea": [
+     "f2f4",
+     "f7f6",
+     "f4e5"
+    ],
+    "pista": "El peón avanza a f4. El caballo no puede huir y el peón se lo come."
+   },
+   {
+    "tipo": "quiz",
+    "titulo": "Pieza clavada",
+    "texto": "¿Por qué atacamos a una pieza clavada?",
+    "opciones": [
+     "Porque no puede escapar",
+     "Porque es la más pequeña",
+     "Porque da mala suerte"
+    ],
+    "correcta": 0
+   },
+   {
+    "tipo": "jugada",
+    "titulo": "Jaque y doble ataque",
+    "texto": "Juegan las blancas. Busca un jaque de dama que ataque también al caballo. Después cómetelo.",
+    "fen": "3qk3/pp2pppp/8/8/7n/4P2P/PP3PB1/3Q2K1 w - - 0 1",
+    "linea": [
+     "d1a4",
+     "d8d7",
+     "a4h4"
+    ],
+    "pista": "La dama da jaque en a4. Desde allí también mira al caballo de h4."
+   },
+   {
+    "tipo": "texto",
+    "titulo": "Atracción y doble",
+    "texto": "Regalas una pieza para llevar al rey a una casilla. Allí tu caballo ataca al rey y a la dama a la vez.",
+    "fen": "6k1/pp3pp1/3q4/6N1/8/8/PP6/1K5R w - - 0 1",
+    "flechas": [
+     "h1h8",
+     "g5f7"
+    ],
+    "marcas": [
+     "h8"
+    ]
+   },
+   {
+    "tipo": "jugada",
+    "titulo": "Sacrificio y doble de caballo",
+    "texto": "Juegan las blancas. Son 3 jugadas. Regala la torre, da el doble de caballo y cómete la dama.",
+    "fen": "6k1/pp3pp1/3q4/6N1/8/8/PP6/1K5R w - - 0 1",
+    "linea": [
+     "h1h8",
+     "g8h8",
+     "g5f7",
+     "h8g8",
+     "f7d6"
+    ],
+    "pista": "Torre a h8 con jaque. El caballo come en f7 con jaque y después se come la dama."
+   },
+   {
+    "tipo": "jugada",
+    "titulo": "Reto final: el truco de la torre",
+    "texto": "Tu peón quiere coronar pero tu torre estorba. Juegan las blancas. Son 3 jugadas. Aparta la torre y usa los rayos X.",
+    "fen": "R7/P4k2/8/8/8/8/6K1/r7 w - - 0 1",
+    "linea": [
+     "a8h8",
+     "a1a7",
+     "h8h7",
+     "f7e6",
+     "h7a7"
+    ],
+    "pista": "La torre va a h8. Si las negras comen el peón, das jaque en h7 y te comes la torre de a7."
+   },
+   {
+    "tipo": "quiz",
+    "titulo": "¿Qué es una combinación?",
+    "texto": "Elige la mejor respuesta.",
+    "opciones": [
+     "Varias jugadas seguidas que obligan al rival",
+     "Mover dos piezas a la vez",
+     "Cambiar todas las piezas"
+    ],
+    "correcta": 0
    }
   ]
  }
