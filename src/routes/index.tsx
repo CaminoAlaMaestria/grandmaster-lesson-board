@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
+import { corregirTituloConsejos } from "@/lib/fichas";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -60,10 +61,16 @@ const SECCIONES: { id: string; icono: string; nombre: string; fichas: Ficha[] }[
     nombre: "Clases básicas",
     fichas: [
       {
-        titulo: "Nivel 1 — 100 consejos para mejorar",
+        titulo: "Nivel 1 — 10 consejos para mejorar (Parte 1)",
         nivel: "Nivel 1",
-        descripcion: "Ficha interactiva con los consejos de Rey Enigma: posiciones con flechas, preguntas y jugadas para resolver.",
+        descripcion: "Los primeros 10 consejos de Rey Enigma: posiciones con flechas, preguntas y jugadas para resolver.",
         enlaces: [{ etiqueta: "Abrir ficha", url: "/ficha/consejos-rey-enigma" }],
+      },
+      {
+        titulo: "10 consejos para mejorar (Parte 2)",
+        nivel: "Consejos 11–20",
+        descripcion: "Otros 10 consejos adaptados de Lichess: actividad de piezas, rey seguro y finales, con retos de 2 jugadas tuyas.",
+        enlaces: [{ etiqueta: "Abrir ficha", url: "/ficha/consejos-parte-2" }],
       },
       {
         titulo: "Nivel 2 — Jugadas especiales, mates rápidos y tablas",
@@ -120,6 +127,13 @@ function Index() {
     if (g) try {
       // Respeta lo editado y añade las fichas nuevas que aún no estaban guardadas.
       const guardadas = JSON.parse(g) as typeof SECCIONES;
+      for (const sec of guardadas) {
+        for (const ficha of sec.fichas) {
+          if (ficha.enlaces.some((e) => e.url === "/ficha/consejos-rey-enigma")) {
+            ficha.titulo = corregirTituloConsejos(ficha.titulo);
+          }
+        }
+      }
       for (const base of SECCIONES) {
         const sec = guardadas.find((s) => s.id === base.id);
         if (!sec) continue;

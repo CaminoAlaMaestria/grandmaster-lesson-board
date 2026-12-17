@@ -16,12 +16,12 @@ export type FichaInteractiva = { titulo: string; fuente: string; pasos: Paso[] }
 
 export const FICHAS: Record<string, FichaInteractiva> = {
  "consejos-rey-enigma": {
-  "titulo": "Nivel 1 — 100 consejos para mejorar",
+  "titulo": "Nivel 1 — 10 consejos para mejorar (Parte 1)",
   "fuente": "Estudio de Lichess de Rey Enigma",
   "pasos": [
    {
     "tipo": "texto",
-    "titulo": "100 consejos para mejorar",
+    "titulo": "10 consejos para mejorar (Parte 1)",
     "texto": "Estudio de Rey Enigma (Lichess). Mira cada posición: las casillas marcadas y las flechas te enseñan la idea. Después responde las preguntas y haz las jugadas.",
     "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
    },
@@ -1252,5 +1252,404 @@ export const FICHAS: Record<string, FichaInteractiva> = {
     "correcta": 0
    }
   ]
- }
+ },
+ "consejos-parte-2": {
+  "titulo": "10 consejos para mejorar (Parte 2)",
+  "fuente": "Adaptación didáctica · Lichess: Beginner: Lists, jomega · https://lichess.org/study/TRHyiL1w",
+  "pasos": [
+    {
+      "tipo": "texto",
+      "titulo": "Otros 10 consejos: Parte 2",
+      "texto": "Diez ideas nuevas, numeradas del 11 al 20 dentro del aula. Adaptación de principios del estudio público de Lichess «Beginner: Lists», de jomega (reglas de Fine y cambios). No son los capítulos 11–20 del estudio de Rey Enigma. Los tableros son ejemplos didácticos propios. En los ejercicios sigue el plan indicado: la respuesta del rival es un ejemplo, no siempre una jugada forzada. Otros planes también pueden ser buenos.",
+      "fen": "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1"
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Consejo 11: No saques la dama antes de tiempo",
+      "texto": "La dama puede recibir ataques de piezas pequeñas. Si ya está amenazada, ponla a salvo y continúa sacando tus piezas.",
+      "fen": "r1bqkbnr/pppp1p1p/2n3p1/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 0 4",
+      "marcas": [
+        "h5",
+        "f3"
+      ],
+      "flechas": [
+        "h5f3"
+      ]
+    },
+    {
+      "tipo": "quiz",
+      "titulo": "Pregunta 11",
+      "texto": "¿Qué plan sigue este consejo?",
+      "fen": "r1bqkbnr/pppp1p1p/2n3p1/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 0 4",
+      "opciones": [
+        "La dama puede recibir ataques de piezas pequeñas. Si ya está amenazada, ponla a salvo y continúa sacando tus piezas.",
+        "Mover sin mirar la respuesta del rival.",
+        "Usar siempre la misma pieza, aunque no ayude."
+      ],
+      "correcta": 0
+    },
+    {
+      "tipo": "jugada",
+      "titulo": "Reto 11: No saques la dama antes de tiempo",
+      "texto": "Juegan las blancas. Son 2 jugadas tuyas. La dama está atacada por g6. Retírala a f3 y, tras ...Cf6, desarrolla el caballo a e2.",
+      "fen": "r1bqkbnr/pppp1p1p/2n3p1/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 0 4",
+      "linea": [
+        "h5f3",
+        "g8f6",
+        "g1e2"
+      ],
+      "pista": "Primero salva la dama en f3. Después mueve el caballo de g1 a e2."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Consejo 12: Conecta tus torres",
+      "texto": "Tus torres trabajan juntas cuando no quedan piezas entre ellas. Desarrolla el último alfil y aparta la dama de la primera fila.",
+      "fen": "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 2 7",
+      "marcas": [
+        "c1",
+        "g5"
+      ],
+      "flechas": [
+        "c1g5"
+      ]
+    },
+    {
+      "tipo": "quiz",
+      "titulo": "Pregunta 12",
+      "texto": "¿Qué plan sigue este consejo?",
+      "fen": "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 2 7",
+      "opciones": [
+        "Mover sin mirar la respuesta del rival.",
+        "Tus torres trabajan juntas cuando no quedan piezas entre ellas. Desarrolla el último alfil y aparta la dama de la primera fila.",
+        "Usar siempre la misma pieza, aunque no ayude."
+      ],
+      "correcta": 1
+    },
+    {
+      "tipo": "jugada",
+      "titulo": "Reto 12: Conecta tus torres",
+      "texto": "Juegan las blancas. Son 2 jugadas tuyas. Saca el alfil a g5. Tras ...h6, coloca la dama en d2: las torres quedan conectadas.",
+      "fen": "r1bq1rk1/ppp2ppp/2np1n2/2b1p3/2B1P3/2NP1N2/PPP2PPP/R1BQ1RK1 w - - 2 7",
+      "linea": [
+        "c1g5",
+        "h7h6",
+        "d1d2"
+      ],
+      "pista": "El alfil sale de c1 a g5; la dama deja d1 y va a d2."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Consejo 13: Usa las columnas abiertas",
+      "texto": "Una columna sin peones es una carretera para tu torre. Ocúpala y busca entrar en la séptima fila, sin regalar la torre.",
+      "fen": "r5k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1",
+      "marcas": [
+        "a1",
+        "e1"
+      ],
+      "flechas": [
+        "a1e1"
+      ]
+    },
+    {
+      "tipo": "quiz",
+      "titulo": "Pregunta 13",
+      "texto": "¿Qué plan sigue este consejo?",
+      "fen": "r5k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1",
+      "opciones": [
+        "Una columna sin peones es una carretera para tu torre. Ocúpala y busca entrar en la séptima fila, sin regalar la torre.",
+        "Mover sin mirar la respuesta del rival.",
+        "Usar siempre la misma pieza, aunque no ayude."
+      ],
+      "correcta": 0
+    },
+    {
+      "tipo": "jugada",
+      "titulo": "Reto 13: Usa las columnas abiertas",
+      "texto": "Juegan las blancas. Son 2 jugadas tuyas. Lleva la torre a e1. Si el rival mueve su torre a b8, entra con la tuya en e7.",
+      "fen": "r5k1/5ppp/8/8/8/8/5PPP/R5K1 w - - 0 1",
+      "linea": [
+        "a1e1",
+        "a8b8",
+        "e1e7"
+      ],
+      "pista": "Primero e1; después e7. No hay peones en esa columna."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Consejo 14: Centraliza tus caballos",
+      "texto": "En el centro, un caballo suele controlar más casillas. Busca una ruta segura desde la banda hacia una casilla activa.",
+      "fen": "6k1/pp3pp1/8/8/8/N7/6PP/6K1 w - - 0 1",
+      "marcas": [
+        "a3",
+        "c4"
+      ],
+      "flechas": [
+        "a3c4"
+      ]
+    },
+    {
+      "tipo": "quiz",
+      "titulo": "Pregunta 14",
+      "texto": "¿Qué plan sigue este consejo?",
+      "fen": "6k1/pp3pp1/8/8/8/N7/6PP/6K1 w - - 0 1",
+      "opciones": [
+        "Mover sin mirar la respuesta del rival.",
+        "En el centro, un caballo suele controlar más casillas. Busca una ruta segura desde la banda hacia una casilla activa.",
+        "Usar siempre la misma pieza, aunque no ayude."
+      ],
+      "correcta": 1
+    },
+    {
+      "tipo": "jugada",
+      "titulo": "Reto 14: Centraliza tus caballos",
+      "texto": "Juegan las blancas. Son 2 jugadas tuyas. Lleva el caballo de a3 a c4. Tras ...Rh7, centralízalo en e5.",
+      "fen": "6k1/pp3pp1/8/8/8/N7/6PP/6K1 w - - 0 1",
+      "linea": [
+        "a3c4",
+        "g8h7",
+        "c4e5"
+      ],
+      "pista": "El caballo salta a c4 y después a e5."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Consejo 15: Cuida los peones de tu enroque",
+      "texto": "Los peones que rodean a tu rey son su escudo. No los avances sin necesidad: puedes mejorar tus piezas sin romper esa protección.",
+      "fen": "r5k1/1p3ppp/8/8/8/2N5/5PPP/2B2RK1 w - - 0 1",
+      "marcas": [
+        "c1",
+        "g5"
+      ],
+      "flechas": [
+        "c1g5"
+      ]
+    },
+    {
+      "tipo": "quiz",
+      "titulo": "Pregunta 15",
+      "texto": "¿Qué plan sigue este consejo?",
+      "fen": "r5k1/1p3ppp/8/8/8/2N5/5PPP/2B2RK1 w - - 0 1",
+      "opciones": [
+        "Los peones que rodean a tu rey son su escudo. No los avances sin necesidad: puedes mejorar tus piezas sin romper esa protección.",
+        "Mover sin mirar la respuesta del rival.",
+        "Usar siempre la misma pieza, aunque no ayude."
+      ],
+      "correcta": 0
+    },
+    {
+      "tipo": "jugada",
+      "titulo": "Reto 15: Cuida los peones de tu enroque",
+      "texto": "Juegan las blancas. Son 2 jugadas tuyas. Desarrolla el alfil a g5. Tras ...Ta7, activa la torre en e1 sin mover los peones de f2, g2 y h2.",
+      "fen": "r5k1/1p3ppp/8/8/8/2N5/5PPP/2B2RK1 w - - 0 1",
+      "linea": [
+        "c1g5",
+        "a8a7",
+        "f1e1"
+      ],
+      "pista": "Saca el alfil a g5 y lleva la torre a e1. El escudo de peones se queda quieto."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Consejo 16: Libera tus alfiles",
+      "texto": "Un alfil necesita diagonales libres. Los peones de su mismo color pueden estorbarle: abre una salida y dale una casilla activa.",
+      "fen": "r5k1/5ppp/8/8/8/8/1P1PPP2/2B3K1 w - - 0 1",
+      "marcas": [
+        "d2",
+        "d4"
+      ],
+      "flechas": [
+        "d2d4"
+      ]
+    },
+    {
+      "tipo": "quiz",
+      "titulo": "Pregunta 16",
+      "texto": "¿Qué plan sigue este consejo?",
+      "fen": "r5k1/5ppp/8/8/8/8/1P1PPP2/2B3K1 w - - 0 1",
+      "opciones": [
+        "Mover sin mirar la respuesta del rival.",
+        "Un alfil necesita diagonales libres. Los peones de su mismo color pueden estorbarle: abre una salida y dale una casilla activa.",
+        "Usar siempre la misma pieza, aunque no ayude."
+      ],
+      "correcta": 1
+    },
+    {
+      "tipo": "jugada",
+      "titulo": "Reto 16: Libera tus alfiles",
+      "texto": "Juegan las blancas. Son 2 jugadas tuyas. Abre la diagonal con d4. Tras ...Tb8, desarrolla el alfil en f4.",
+      "fen": "r5k1/5ppp/8/8/8/8/1P1PPP2/2B3K1 w - - 0 1",
+      "linea": [
+        "d2d4",
+        "a8b8",
+        "c1f4"
+      ],
+      "pista": "El peón deja d2. El alfil puede pasar por d2 y e3 hasta f4."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Consejo 17: Prepara el ataque con más piezas",
+      "texto": "Una pieza sola rara vez gana una batalla. Antes de sacrificar, termina el desarrollo y comprueba qué piezas pueden ayudar.",
+      "fen": "3qr1k1/ppp2ppp/1bnp4/4p3/2B1P3/3P4/PPP2PPP/RN1Q1RK1 w - - 0 1",
+      "marcas": [
+        "b1",
+        "c3"
+      ],
+      "flechas": [
+        "b1c3"
+      ]
+    },
+    {
+      "tipo": "quiz",
+      "titulo": "Pregunta 17",
+      "texto": "¿Qué plan sigue este consejo?",
+      "fen": "3qr1k1/ppp2ppp/1bnp4/4p3/2B1P3/3P4/PPP2PPP/RN1Q1RK1 w - - 0 1",
+      "opciones": [
+        "Una pieza sola rara vez gana una batalla. Antes de sacrificar, termina el desarrollo y comprueba qué piezas pueden ayudar.",
+        "Mover sin mirar la respuesta del rival.",
+        "Usar siempre la misma pieza, aunque no ayude."
+      ],
+      "correcta": 0
+    },
+    {
+      "tipo": "jugada",
+      "titulo": "Reto 17: Prepara el ataque con más piezas",
+      "texto": "Juegan las blancas. Son 2 jugadas tuyas. No te precipites sobre f7. Desarrolla el caballo a c3 y, tras ...h6, lleva la torre a e1.",
+      "fen": "3qr1k1/ppp2ppp/1bnp4/4p3/2B1P3/3P4/PPP2PPP/RN1Q1RK1 w - - 0 1",
+      "linea": [
+        "b1c3",
+        "h7h6",
+        "f1e1"
+      ],
+      "pista": "Primero sale el caballo de b1. Después la torre de f1 ocupa e1."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Consejo 18: Aprovecha una pieza clavada",
+      "texto": "Una pieza clavada al rey no puede moverse si lo deja en jaque. Acércale un atacante y calcula la respuesta antes de capturar.",
+      "fen": "4k3/2p1n3/8/3P4/8/8/6K1/4R3 w - - 0 1",
+      "marcas": [
+        "d5",
+        "d6"
+      ],
+      "flechas": [
+        "d5d6"
+      ]
+    },
+    {
+      "tipo": "quiz",
+      "titulo": "Pregunta 18",
+      "texto": "¿Qué plan sigue este consejo?",
+      "fen": "4k3/2p1n3/8/3P4/8/8/6K1/4R3 w - - 0 1",
+      "opciones": [
+        "Mover sin mirar la respuesta del rival.",
+        "Una pieza clavada al rey no puede moverse si lo deja en jaque. Acércale un atacante y calcula la respuesta antes de capturar.",
+        "Usar siempre la misma pieza, aunque no ayude."
+      ],
+      "correcta": 1
+    },
+    {
+      "tipo": "jugada",
+      "titulo": "Reto 18: Aprovecha una pieza clavada",
+      "texto": "Juegan las blancas. Son 2 jugadas tuyas. El caballo de e7 está clavado por tu torre. Avanza d6 y, si el rival juega ...c6, captura el caballo.",
+      "fen": "4k3/2p1n3/8/3P4/8/8/6K1/4R3 w - - 0 1",
+      "linea": [
+        "d5d6",
+        "c7c6",
+        "d6e7"
+      ],
+      "pista": "El peón va a d6 y después captura en e7. El caballo no puede escapar de la columna del rey."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Consejo 19: Activa tu rey en el final",
+      "texto": "Con pocas piezas, el rey también ayuda a ganar. Acércalo al centro y a tus peones, sin pisar casillas atacadas.",
+      "fen": "8/5k2/4p3/8/4P3/8/5K2/8 w - - 0 1",
+      "marcas": [
+        "f2",
+        "f3"
+      ],
+      "flechas": [
+        "f2f3"
+      ]
+    },
+    {
+      "tipo": "quiz",
+      "titulo": "Pregunta 19",
+      "texto": "¿Qué plan sigue este consejo?",
+      "fen": "8/5k2/4p3/8/4P3/8/5K2/8 w - - 0 1",
+      "opciones": [
+        "Con pocas piezas, el rey también ayuda a ganar. Acércalo al centro y a tus peones, sin pisar casillas atacadas.",
+        "Mover sin mirar la respuesta del rival.",
+        "Usar siempre la misma pieza, aunque no ayude."
+      ],
+      "correcta": 0
+    },
+    {
+      "tipo": "jugada",
+      "titulo": "Reto 19: Activa tu rey en el final",
+      "texto": "Juegan las blancas. Son 2 jugadas tuyas. Acerca tu rey a f3. Tras ...Rg6, avanza a f4 para apoyar al peón de e4.",
+      "fen": "8/5k2/4p3/8/4P3/8/5K2/8 w - - 0 1",
+      "linea": [
+        "f2f3",
+        "f7g6",
+        "f3f4"
+      ],
+      "pista": "El rey hace una ruta corta: f2, f3 y f4."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Consejo 20: Empuja los peones pasados",
+      "texto": "Un peón pasado no tiene peones enemigos que lo frenen delante o en las columnas vecinas. Si está seguro, avanza hacia la coronación.",
+      "fen": "8/k7/4P1K1/8/8/8/8/8 w - - 0 1",
+      "marcas": [
+        "e6",
+        "e7"
+      ],
+      "flechas": [
+        "e6e7"
+      ]
+    },
+    {
+      "tipo": "quiz",
+      "titulo": "Pregunta 20",
+      "texto": "¿Qué plan sigue este consejo?",
+      "fen": "8/k7/4P1K1/8/8/8/8/8 w - - 0 1",
+      "opciones": [
+        "Mover sin mirar la respuesta del rival.",
+        "Un peón pasado no tiene peones enemigos que lo frenen delante o en las columnas vecinas. Si está seguro, avanza hacia la coronación.",
+        "Usar siempre la misma pieza, aunque no ayude."
+      ],
+      "correcta": 1
+    },
+    {
+      "tipo": "jugada",
+      "titulo": "Reto 20: Empuja los peones pasados",
+      "texto": "Juegan las blancas. Son 2 jugadas tuyas. El rey negro está lejos. Avanza a e7 y, tras ...Rb7, corona en e8.",
+      "fen": "8/k7/4P1K1/8/8/8/8/8 w - - 0 1",
+      "linea": [
+        "e6e7",
+        "a7b7",
+        "e7e8q"
+      ],
+      "pista": "Tu peón hace e6-e7-e8 y se convierte en dama."
+    }
+  ]
+}
 };
+
+/** Corrige solo el título original equivocado; conserva los nombres escritos por el profesor. */
+export function corregirTituloConsejos(titulo: string): string {
+  return titulo === "Nivel 1 — 100 consejos para mejorar"
+    ? "Nivel 1 — 10 consejos para mejorar (Parte 1)"
+    : titulo;
+}
+
+export function corregirConsejosGuardados(ficha: FichaInteractiva): FichaInteractiva {
+  return {
+    ...ficha,
+    titulo: corregirTituloConsejos(ficha.titulo),
+    pasos: ficha.pasos.map((paso) => paso.titulo === "100 consejos para mejorar"
+      ? { ...paso, titulo: "10 consejos para mejorar (Parte 1)" }
+      : paso),
+  };
+}

@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Corregir 100 a 10 consejos y añadir Parte 2 con 10 consejos adaptados de Lichess y ejercicios de dos jugadas
 - [x] Panel con 4 secciones y fichas
 - [x] Modo edición con contraseña 2222 (textos y fichas)
 - [x] Ficha interactiva Clases básicas: consejos Rey Enigma (estudio OhcHLjxl) con ejercicios

@@ -2,7 +2,7 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { Chess } from "chess.js";
 import { ChessBoard, setPiece } from "@/components/ChessBoard";
-import { FICHAS, type FichaInteractiva, type Paso } from "@/lib/fichas";
+import { corregirConsejosGuardados, FICHAS, type FichaInteractiva, type Paso } from "@/lib/fichas";
 import { juzgarJugada } from "@/lib/ejercicio";
 
 export const Route = createFileRoute("/ficha/$id")({
@@ -38,7 +38,10 @@ function FichaPage() {
 
   useEffect(() => {
     const g = localStorage.getItem(clave);
-    if (g) try { setFicha(JSON.parse(g)); } catch {}
+    if (g) try {
+      const guardada = JSON.parse(g) as FichaInteractiva;
+      setFicha(id === "consejos-rey-enigma" ? corregirConsejosGuardados(guardada) : guardada);
+    } catch {}
   }, [clave]);
 
   const guardar = (f: FichaInteractiva) => { setFicha(f); localStorage.setItem(clave, JSON.stringify(f)); };
